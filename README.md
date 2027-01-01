@@ -26,6 +26,8 @@ Aplikasinya berjalan langsung di browser: tanpa akun, tanpa server, dan tanpa in
 Ringkasan harian seperti pada gambar di atas:
 
 - **Rencana Hari Ini** menampilkan tugas yang terlambat, tugas hari ini, lalu yang akan datang.
+- **Status produk** menghitung ada berapa produk di setiap tahap. Ketuk satu tahap untuk melihat daftarnya.
+- **Kebun Sunny** tumbuh bersama pekerjaanmu, lihat [di bawah](#kebun-sunny).
 - **Minggu Ini** menunjukkan hari mana saja yang sudah ada kontennya.
 - **Progres keseluruhan** menghitung semua langkah dari format yang aktif.
 - **Produk Terbaru** membuka produk yang terakhir kamu ubah.
@@ -34,13 +36,41 @@ Ringkasan harian seperti pada gambar di atas:
 
 ![Halaman produk dengan pencarian dan progres tiap format](docs/screenshots/produk.webp)
 
-Semua judul produk ada di satu tempat, lengkap dengan progres Web App, Notion, dan PDF, pencarian, dan link Lynk.id.
+Semua judul produk ada di satu tempat, lengkap dengan progres Web App, Notion, PDF, dan Spreadsheet, pencarian, serta link Lynk.id dan GitHub.
+
+Setiap produk punya **status** yang menunjukkan sudah sampai proses apa:
+
+| Status | Artinya |
+| --- | --- |
+| Web | Versi web sedang dikerjakan |
+| Antri Netlify | Web sudah jadi, menunggu giliran naik ke Netlify |
+| Notion | Versi Notion sedang dikerjakan |
+| PDF | Versi PDF sedang dikerjakan |
+| NY Post | Produknya siap, tinggal diposting |
+| All Done | Semua beres |
+
+Status bisa diganti dari daftar produk atau dari halaman produknya, dan daftarnya bisa disaring menurut status. Status tidak mengubah centang di checklist.
+
+### Ide Produk
+
+![Halaman Ide Produk dengan kartu ide](docs/screenshots/ide-produk.webp)
+
+- Simpan judul dan catatan singkat begitu idenya muncul.
+- Sedang buntu? Tekan **Kocok Inspirasi** untuk mendapat ide acak.
+- Sematkan ide favorit dengan tombol bintang.
+- Tekan **Jadikan Produk** kalau sudah siap. Judul dan catatannya ikut terbawa.
+
+### Kebun Sunny
+
+![Papan status produk dan Kebun Sunny](docs/screenshots/kebun-sunny.webp)
+
+Supaya tidak bosan, setiap langkah yang selesai menumbuhkan satu bunga. Setelah 24 bunga, kebun baru terbuka. Setiap hari juga ada satu misi kecil; selesaikan untuk mengundang seekor kupu-kupu.
 
 ### Checklist peluncuran
 
 ![Checklist Web App untuk satu produk](docs/screenshots/checklist-produk.webp)
 
-Setiap produk punya 3 format, dan setiap format punya 7 langkah:
+Setiap produk punya 4 format (Web App, Notion, PDF, dan Spreadsheet), dan setiap format punya 7 langkah:
 
 | No. | Langkah |
 | --- | --- |
@@ -102,7 +132,7 @@ Semua link dan tanggal dari checklist dan Content Plan terkumpul di sini. Saring
 - 6 karakter hijabi chibi: Kreator, Planner, Penulis, Bunga, Santai, dan Ceria. Kamu juga bisa memakai foto sendiri.
 - Bahasa Indonesia atau Inggris.
 - Tema terang atau gelap.
-- Nama panggilan, bio, dan link Lynk.id, LinkedIn, serta Instagram.
+- Nama panggilan, bio, dan link Lynk.id, LinkedIn, Instagram, serta GitHub.
 - Ekspor dan impor data, reset data demo, dan putar ulang mini-tour.
 
 ### Mode gelap
@@ -124,6 +154,10 @@ Di layar HP, semua fitur dibuka lewat **Flying Button** di kiri bawah.
 | Feed IG | Reels | Katalog |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/hp-feed.webp" width="250" alt="Preview feed Instagram di HP"> | <img src="docs/screenshots/hp-reels.webp" width="250" alt="Preview Reels di HP"> | <img src="docs/screenshots/hp-katalog.webp" width="250" alt="Katalog produk di HP"> |
+
+| Status dan kebun | Daftar produk | Ide Produk |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/hp-kebun.webp" width="250" alt="Status produk dan Kebun Sunny di HP"> | <img src="docs/screenshots/hp-produk.webp" width="250" alt="Daftar produk dengan filter status di HP"> | <img src="docs/screenshots/hp-ide.webp" width="250" alt="Ide Produk di HP"> |
 
 ## Cara pakai
 
@@ -147,7 +181,7 @@ Salah hapus atau salah pindah? Tekan **Urungkan** di pemberitahuan yang muncul.
 
 ## Menjalankan dan menerbitkan
 
-**Di komputer sendiri:** unduh repo ini, lalu buka `index.html` di browser.
+**Di komputer sendiri:** unduh repo ini, lalu buka `index.html` di browser. Cara ini cocok untuk mencoba-coba. Untuk pemakaian sehari-hari, gunakan versi online, karena sebagian browser tidak selalu menyimpan data dari file yang dibuka langsung.
 
 **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
@@ -173,9 +207,11 @@ Bagian yang paling sering perlu diubah di `index.html`:
 | Link sosial bawaan | `const DEFAULT_LINKS` |
 | Produk dan konten contoh | `demoProducts` dan `demoContents` |
 | Gambar karakter | `function girl` |
+| Daftar status | `const STAGES` dan teks `st_…` di `DICT` |
+| Misi harian dan bahan inspirasi | `missions`, `spA`, `spB`, dan `spC` di `DICT` |
 
 Font Fraunces dan Plus Jakarta Sans dimuat dari Google Fonts. Tanpa internet, aplikasi memakai font bawaan perangkat.
 
 ---
 
-Dibuat oleh **by.sunny** · [LinkedIn](https://www.linkedin.com/in/rimatsaniyah/) · [Instagram](https://www.instagram.com/by.tsaniyah/)
+Dibuat oleh **by.sunny** · [LinkedIn](https://www.linkedin.com/in/rimatsaniyah/) · [Instagram](https://www.instagram.com/by.tsaniyah/) · [GitHub](https://github.com/rimatsaniyah)
