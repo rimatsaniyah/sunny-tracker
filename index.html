@@ -314,13 +314,13 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:34px;text-overf
 .foot .icon-btn{color:inherit}
 
 /* ───────── Flying button ───────── */
-.fab{position:fixed;z-index:42;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--btn);color:var(--on-btn);display:grid;place-items:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--rose-soft) 30%,transparent),0 14px 30px -8px rgba(92,28,43,.6);transition:transform .3s var(--ease),opacity .2s,visibility .2s}
+.fab{position:fixed;z-index:42;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--btn);color:var(--on-btn);display:grid;place-items:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--rose-soft) 30%,transparent),0 14px 30px -8px rgba(92,28,43,.6);transition:transform .3s var(--ease),opacity .2s,visibility .2s}
 .fab:active{transform:scale(.94)}
 .fab .ico{width:27px;height:27px;stroke-width:2.2;transition:transform .35s var(--ease)}
 .fab[aria-expanded=true] .ico{transform:rotate(135deg)}
 .typing .fab{opacity:0;visibility:hidden;transform:translateY(20px)}
 .fab-scrim{position:fixed;inset:0;z-index:40;background:var(--scrim);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.fab-menu{position:fixed;z-index:41;right:calc(18px + env(safe-area-inset-right));bottom:calc(94px + env(safe-area-inset-bottom));width:min(290px,calc(100vw - 36px));padding:8px;max-height:calc(100dvh - 120px);overflow:auto;transform-origin:calc(100% - 30px) 100%;transform:scale(.86) translateY(14px);opacity:0;visibility:hidden;transition:transform .28s var(--ease),opacity .2s,visibility .2s}
+.fab-menu{position:fixed;z-index:41;left:calc(18px + env(safe-area-inset-left));bottom:calc(94px + env(safe-area-inset-bottom));width:min(290px,calc(100vw - 36px));padding:8px;max-height:calc(100dvh - 120px);overflow:auto;transform-origin:30px 100%;transform:scale(.86) translateY(14px);opacity:0;visibility:hidden;transition:transform .28s var(--ease),opacity .2s,visibility .2s}
 .fab-open .fab-scrim{opacity:1;visibility:visible} .fab-open .fab-menu{opacity:1;visibility:visible;transform:none}
 .fab-menu a,.fab-menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 10px;border-radius:17px;font-weight:700;color:var(--ink);text-align:left}
 .fab-menu a:hover,.fab-menu button:hover,.fab-menu [aria-current]{background:var(--blush-soft)}
@@ -474,7 +474,7 @@ const DICT = {
     tour1T: 'Selamat datang di Sunny Tracker!', tour1: 'Aku teman barumu dari by.sunny. Aku akan menemanimu meluncurkan produk digital, selangkah demi selangkah.',
     tour2T: 'Tambah judul produk', tour2: 'Tekan Tambah Produk, tulis judulnya, lalu lacak versi Web App, Notion, dan PDF. Format yang tidak dipakai bisa dilewati.',
     tour3T: 'Centang, tempel, catat', tour3: 'Saat tugas dicentang, tanggal hari ini terisi otomatis. Simpan juga link post dan catatan singkat di baris yang sama.',
-    tour4T: 'Ke mana saja dengan Flying Button', tour4: 'Tekan tombol bulat ini untuk membuka semua fitur, dari halaman mana pun.', tour4dT: 'Ke mana saja dari menu atas', tour4d: 'Semua fitur ada di menu ini. Di ponsel, menunya berubah menjadi Flying Button di pojok kanan bawah.',
+    tour4T: 'Ke mana saja dengan Flying Button', tour4: 'Tekan tombol bulat ini untuk membuka semua fitur, dari halaman mana pun.', tour4dT: 'Ke mana saja dari menu atas', tour4d: 'Semua fitur ada di menu ini. Di ponsel, menunya berubah menjadi Flying Button di pojok kiri bawah.',
     tour5T: 'Jadikan ini milikmu', tour5: 'Di Pengaturan kamu bisa ganti bahasa (ID/EN), memilih karakter, dan mencadangkan data ke JSON.',
     navPlan: 'Content Plan', fabPlan: 'Content Plan Bulanan', planPage: 'Content Plan', planPageS: 'Jadwal sebulan dari semua checklist dan ide kontenmu. Ubah di sini, checklist ikut berubah.',
     prevM: 'Bulan sebelumnya', nextM: 'Bulan berikutnya', vCal: 'Kalender', vList: 'Daftar', viewMode: 'Tampilan rencana', fProduct: 'Tampilkan', allProducts: 'Semua produk', theme_m: 'Tema bulan ini', themePh: 'mis. Semangat awal tahun', monthXY: '{x}/{y} tayang', legend: 'Keterangan warna',
@@ -524,7 +524,7 @@ const DICT = {
     tour1T: 'Welcome to Sunny Tracker!', tour1: 'I’m your new friend from by.sunny. I’ll keep you company as you launch your digital products, one step at a time.',
     tour2T: 'Add a product title', tour2: 'Tap Add Product, write its title, then track the Web App, Notion, and PDF versions. Skip any format you don’t need.',
     tour3T: 'Check, paste, jot down', tour3: 'Checking off a task fills in today’s date for you. Save the post link and a short note on the same row.',
-    tour4T: 'Go anywhere with the Flying Button', tour4: 'Tap this round button to open every feature, from any page.', tour4dT: 'Go anywhere from the top menu', tour4d: 'Every feature is in this menu. On your phone it becomes a Flying Button in the bottom right corner.',
+    tour4T: 'Go anywhere with the Flying Button', tour4: 'Tap this round button to open every feature, from any page.', tour4dT: 'Go anywhere from the top menu', tour4d: 'Every feature is in this menu. On your phone it becomes a Flying Button in the bottom left corner.',
     tour5T: 'Make it yours', tour5: 'In Settings you can switch language (ID/EN), pick your character, and back up your data as JSON.',
     navPlan: 'Content Plan', fabPlan: 'Monthly Content Plan', planPage: 'Content Plan', planPageS: 'One month of every checklist and content idea. Change it here and the checklist follows.',
     prevM: 'Previous month', nextM: 'Next month', vCal: 'Calendar', vList: 'List', viewMode: 'Plan view', fProduct: 'Show', allProducts: 'All products', theme_m: 'This month’s theme', themePh: 'e.g. Fresh new year', monthXY: '{x}/{y} posted', legend: 'Color key',
