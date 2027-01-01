@@ -1,12 +1,153 @@
-# Sunny Tracker
+# 🌼 Sunny Tracker
 
-Checklist peluncuran produk digital dan posting multi-channel untuk **by.sunny**. Satu file, tanpa build step: semuanya ada di `index.html`.
+**Plan · Create · Shine**
 
-## Deploy
+Sunny Tracker membantu kreator produk digital mencatat peluncuran produk dan jadwal posting di banyak channel. Dibuat untuk **by.sunny**, kreator di Lynk.id.
 
-- **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
-- **Netlify:** hubungkan repo ini, kosongkan build command, publish directory `.`
+**[Buka Sunny Tracker →](https://rimatsaniyah.github.io/sunny-tracker/)**
 
-## Data
+![Dashboard Sunny Tracker di laptop](docs/screenshots/dashboard.webp)
 
-Semua data tersimpan di `localStorage` browser dengan key `sunny_tracker_v1`, jadi tidak tersinkron antar perangkat. Gunakan **Pengaturan → Ekspor / Impor JSON** untuk mencadangkan atau memindahkannya.
+Aplikasinya berjalan langsung di browser: tanpa akun, tanpa server, dan tanpa instalasi.
+
+## Daftar isi
+
+- [Fitur](#fitur)
+- [Tampilan di HP](#tampilan-di-hp)
+- [Cara pakai](#cara-pakai)
+- [Data dan cadangan](#data-dan-cadangan)
+- [Menjalankan dan menerbitkan](#menjalankan-dan-menerbitkan)
+- [Mengubah aplikasi](#mengubah-aplikasi)
+
+## Fitur
+
+### Dashboard
+
+Ringkasan harian seperti pada gambar di atas:
+
+- **Rencana Hari Ini** menampilkan tugas yang terlambat, tugas hari ini, lalu yang akan datang.
+- **Minggu Ini** menunjukkan hari mana saja yang sudah ada kontennya.
+- **Progres keseluruhan** menghitung semua langkah dari format yang aktif.
+- **Produk Terbaru** membuka produk yang terakhir kamu ubah.
+
+### Produk
+
+![Halaman produk dengan pencarian dan progres tiap format](docs/screenshots/produk.webp)
+
+Semua judul produk ada di satu tempat, lengkap dengan progres Web App, Notion, dan PDF, pencarian, dan link Lynk.id.
+
+### Checklist peluncuran
+
+![Checklist Web App untuk satu produk](docs/screenshots/checklist-produk.webp)
+
+Setiap produk punya 3 format, dan setiap format punya 7 langkah:
+
+| No. | Langkah |
+| --- | --- |
+| 1 | Siap / terbit |
+| 2 | Post Lynk.id |
+| 3 | Post Demo YouTube |
+| 4 | Post Threads |
+| 5 | Post Reels |
+| 6 | Post Feed Instagram |
+| 7 | Post LinkedIn |
+
+- Setiap langkah punya tempat untuk **link**, **tanggal post**, dan **keterangan**.
+- Saat langkah dicentang, tanggal hari ini terisi otomatis kalau tanggalnya masih kosong.
+- Format yang tidak dipakai bisa dilewati, sehingga tidak memengaruhi progres.
+- Aktifkan **Hanya yang belum selesai** untuk menyembunyikan langkah yang sudah beres.
+
+### Content Plan bulanan
+
+![Kalender Content Plan bulanan](docs/screenshots/content-plan.webp)
+
+- **Terhubung dengan checklist.** Langkah yang punya tanggal otomatis muncul di kalender. Kalau dipindah atau dicentang di sini, checklist ikut berubah, dan sebaliknya.
+- **Konten bebas.** Tambahkan ide di luar checklist, lalu tautkan ke produk kalau perlu. Ide tanpa tanggal tersimpan di **Belum dijadwalkan**.
+- **Mudah dipindah.** Seret ke tanggal lain di laptop, atau tekan tombol tanggal di HP.
+- **Ulangi dan duplikat.** Konten bebas bisa diulang tiap minggu sampai akhir bulan.
+- **Mudah dibaca.** Ada warna untuk tiap format, tampilan Kalender atau Daftar, filter produk, dan tema bulanan.
+
+### Arsip Link
+
+![Arsip Link dengan filter format dan channel](docs/screenshots/arsip-link.webp)
+
+Semua link dan tanggal dari checklist dan Content Plan terkumpul di sini. Saring menurut format atau channel, lalu salin link dengan sekali tekan.
+
+### Pengaturan
+
+![Pengaturan profil, karakter, bahasa, dan tema](docs/screenshots/pengaturan.webp)
+
+- 6 karakter hijabi chibi: Kreator, Planner, Penulis, Bunga, Santai, dan Ceria. Kamu juga bisa memakai foto sendiri.
+- Bahasa Indonesia atau Inggris.
+- Tema terang atau gelap.
+- Nama panggilan, bio, dan link Lynk.id, LinkedIn, serta Instagram.
+- Ekspor dan impor data, reset data demo, dan putar ulang mini-tour.
+
+### Mode gelap
+
+![Dashboard dalam mode gelap](docs/screenshots/mode-gelap.webp)
+
+## Tampilan di HP
+
+Di layar HP, semua fitur dibuka lewat **Flying Button** di kiri bawah.
+
+| Dashboard | Flying Button | Content Plan |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/hp-dashboard.webp" width="250" alt="Dashboard di HP"> | <img src="docs/screenshots/hp-flying-button.webp" width="250" alt="Menu Flying Button yang terbuka"> | <img src="docs/screenshots/hp-content-plan.webp" width="250" alt="Kalender Content Plan di HP"> |
+
+| Checklist | Tambah konten | Mini-tour |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/hp-checklist.webp" width="250" alt="Checklist produk di HP"> | <img src="docs/screenshots/hp-tambah-konten.webp" width="250" alt="Form untuk menambah konten"> | <img src="docs/screenshots/hp-mini-tour.webp" width="250" alt="Langkah pertama mini-tour"> |
+
+## Cara pakai
+
+1. Buka aplikasinya dan ikuti mini-tour singkat. Aplikasi sudah berisi produk contoh yang boleh kamu hapus.
+2. Tekan **Tambah Produk**, tulis judulnya, lalu pilih format yang akan diluncurkan.
+3. Isi tanggal post di checklist. Langkah itu otomatis muncul di **Content Plan**.
+4. Tambahkan ide lain lewat **Tambah Konten** di Content Plan.
+5. Setelah posting, centang langkahnya dan tempel link-nya.
+6. Cari lagi link lama kapan saja di **Arsip Link**.
+
+Salah hapus atau salah pindah? Tekan **Urungkan** di pemberitahuan yang muncul.
+
+## Data dan cadangan
+
+- Semua data tersimpan di browser yang kamu pakai (`localStorage`, key `sunny_tracker_v1`). Aplikasi ini tidak mengirim datamu ke server mana pun.
+- Data **tidak tersinkron** antara HP dan laptop.
+- Membersihkan data browser akan menghapus isi aplikasi. Ekspor cadangan secara berkala lewat **Pengaturan → Ekspor JSON**.
+- Untuk pindah perangkat, ekspor JSON di perangkat lama, lalu impor di perangkat baru. Impor akan **mengganti** semua data yang ada di perangkat itu.
+
+## Menjalankan dan menerbitkan
+
+**Di komputer sendiri:** unduh repo ini, lalu buka `index.html` di browser.
+
+**GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
+
+**Netlify:** hubungkan repo ini, kosongkan build command, dan isi publish directory dengan `.`
+
+## Mengubah aplikasi
+
+Aplikasi dibuat dengan HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa build step.
+
+```text
+sunny-tracker/
+├── index.html          # seluruh aplikasi
+├── README.md
+└── docs/screenshots/   # gambar untuk README
+```
+
+Bagian yang paling sering perlu diubah di `index.html`:
+
+| Yang ingin diubah | Cari |
+| --- | --- |
+| Warna terang dan gelap | `:root` dan `[data-theme=dark]` |
+| Teks Indonesia dan Inggris | `const DICT` |
+| Link sosial bawaan | `const DEFAULT_LINKS` |
+| Produk dan konten contoh | `demoProducts` dan `demoContents` |
+| Gambar karakter | `function girl` |
+
+Font Fraunces dan Plus Jakarta Sans dimuat dari Google Fonts. Tanpa internet, aplikasi memakai font bawaan perangkat.
+
+---
+
+Dibuat oleh **by.sunny** · [LinkedIn](https://www.linkedin.com/in/rimatsaniyah/) · [Instagram](https://www.instagram.com/by.tsaniyah/)
