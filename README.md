@@ -34,13 +34,13 @@ Ringkasan harian seperti pada gambar di atas:
 
 ![Halaman produk dengan pencarian dan progres tiap format](docs/screenshots/produk.webp)
 
-Semua judul produk ada di satu tempat, lengkap dengan progres Web App, Notion, dan PDF, pencarian, dan link Lynk.id.
+Semua judul produk ada di satu tempat, lengkap dengan progres Web App, Notion, PDF, dan Spreadsheet, pencarian, dan link Lynk.id.
 
 ### Checklist peluncuran
 
 ![Checklist Web App untuk satu produk](docs/screenshots/checklist-produk.webp)
 
-Setiap produk punya 3 format, dan setiap format punya 7 langkah:
+Setiap produk punya 4 format (Web App, Notion, PDF, dan Spreadsheet), dan setiap format punya 7 langkah:
 
 | No. | Langkah |
 | --- | --- |
@@ -147,7 +147,7 @@ Salah hapus atau salah pindah? Tekan **Urungkan** di pemberitahuan yang muncul.
 
 ## Menjalankan dan menerbitkan
 
-**Di komputer sendiri:** unduh repo ini, lalu buka `index.html` di browser.
+**Di komputer sendiri:** unduh repo ini, lalu buka `index.html` di browser. Cara ini cocok untuk mencoba-coba. Untuk pemakaian sehari-hari, gunakan versi online, karena sebagian browser tidak selalu menyimpan data dari file yang dibuka langsung.
 
 **GitHub Pages:** Settings → Pages → Deploy from a branch → `main` / `(root)`.
 

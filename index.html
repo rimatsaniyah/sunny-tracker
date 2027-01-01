@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunny Tracker · by.sunny</title>
-<meta name="description" content="Sunny Tracker: checklist peluncuran produk digital dan jadwal posting untuk Web App, Notion, dan PDF. Dibuat untuk by.sunny.">
+<meta name="description" content="Sunny Tracker: checklist peluncuran produk digital dan jadwal posting untuk Web App, Notion, PDF, dan Spreadsheet. Dibuat untuk by.sunny.">
 <meta name="theme-color" content="#FDF6EE">
 <meta property="og:title" content="Sunny Tracker · by.sunny">
 <meta property="og:description" content="Plan, create, shine. Checklist peluncuran produk digital dan posting multi-channel.">
@@ -202,10 +202,11 @@ main{padding-block:8px 40px;min-height:60dvh}
 .phead h1{font-size:clamp(21px,4vw,28px);line-height:1.2;font-weight:800;overflow-wrap:anywhere;letter-spacing:-.015em}
 .phead .prog{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:700;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums} .phead .bar{flex:1;max-width:420px}
 .pacts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;border-radius:999px;background:var(--blush-soft);margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px;border-radius:999px;background:var(--blush-soft);margin-bottom:14px}
 .tab{min-height:46px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:7px;transition:background-color .2s;white-space:nowrap}
 .tab .ico{width:17px;height:17px} .tab small{font-size:12px;font-weight:700;color:var(--body);font-variant-numeric:tabular-nums}
-.tab:hover{background:var(--blush)}
+.tab:hover{background:var(--blush)} .tab .sm{display:none}
+@media (max-width:599.98px){.tabs{border-radius:22px;gap:3px}.tab{flex-direction:column;gap:0;min-height:54px;border-radius:18px;line-height:1.3}.tab .ico,.tab .lg{display:none}.tab .sm{display:inline}}
 .tab[aria-selected=true]{background:var(--btn);color:var(--on-btn)} .tab[aria-selected=true] small{color:inherit}
 .panel{overflow:hidden}
 .phat{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px;padding:5px 18px;background:var(--blush)}
@@ -247,9 +248,9 @@ main{padding-block:8px 40px;min-height:60dvh}
 .group .btn{margin:6px 16px 14px}
 
 /* ───────── Content plan ───────── */
-:root{--k-web:#E0A23A;--k-notion:#8A3149;--k-pdf:#E08A9C;--k-free:#8F8A5C}
-[data-theme=dark]{--k-web:#F0B64C;--k-notion:#C7607F;--k-pdf:#F3BFC9;--k-free:#B9B58A}
-.k-web{--k:var(--k-web)}.k-notion{--k:var(--k-notion)}.k-pdf{--k:var(--k-pdf)}.k-free{--k:var(--k-free)}
+:root{--k-web:#E0A23A;--k-notion:#8A3149;--k-pdf:#E08A9C;--k-sheet:#5F9C8A;--k-free:#8F8A5C}
+[data-theme=dark]{--k-web:#F0B64C;--k-notion:#C7607F;--k-pdf:#F3BFC9;--k-sheet:#8CC7B4;--k-free:#B9B58A}
+.k-web{--k:var(--k-web)}.k-notion{--k:var(--k-notion)}.k-pdf{--k:var(--k-pdf)}.k-sheet{--k:var(--k-sheet)}.k-free{--k:var(--k-free)}
 .k{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:6px;flex:none}
 .dots-k{display:flex;justify-content:center;gap:3px;height:7px} .dots-k i{width:7px;height:7px;border-radius:50%;background:var(--k)} .dots-k i.is-done{background:transparent;box-shadow:inset 0 0 0 1.8px var(--k)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:8px;gap:3px}
@@ -357,7 +358,7 @@ dialog{color:var(--body);border:0;padding:0}
 .modal::backdrop{background:var(--scrim)}
 .modal[open]{animation:in .28s var(--ease)}
 .modal h2{font:italic 700 26px/1.15 var(--serif);font-variation-settings:"SOFT" 100;margin-bottom:6px} .modal .lead{margin-bottom:18px;overflow-wrap:anywhere}
-.fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fmt label{position:relative;display:grid;justify-items:center;gap:6px;padding:13px 4px;border-radius:18px;border:2px solid var(--line);font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;transition:.2s} .fmt input{position:absolute;opacity:0}
 .fmt label:has(:checked){border-color:var(--rose);background:var(--blush-soft)} .fmt label:has(:focus-visible){outline:2.5px solid var(--rose);outline-offset:2px}
 .ends{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -407,7 +408,7 @@ dialog{color:var(--body);border:0;padding:0}
   .row{padding:9px 18px;font-size:14px} .row:first-child{border-top:1px solid var(--line)}
   .row .ck,.row .f-link{grid-column:auto} .fld input{font-size:14px;padding-left:34px}
 }
-@media (max-width:420px){.pacts{gap:6px}.pacts .btn{flex:1;padding-inline:10px;gap:6px}.tab .ico{display:none}.vrow{padding-inline:13px;gap:4px 10px}.set{padding:18px 16px}}
+@media (max-width:420px){.pacts{gap:6px}.pacts .btn{flex:1;padding-inline:10px;gap:6px}.vrow{padding-inline:13px;gap:4px 10px}.set{padding:18px 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -450,14 +451,14 @@ dialog{color:var(--body);border:0;padding:0}
 
 /* ═════════ 1. Constants ═════════ */
 const KEY = 'sunny_tracker_v1';
-const TRACKS = ['web', 'notion', 'pdf'];
+const TRACKS = ['web', 'notion', 'pdf', 'sheet'];
 const CHANNELS = ['ready', 'lynk', 'youtube', 'threads', 'reels', 'feed', 'linkedin']; // order = checklist order
 const N = CHANNELS.length;
 const AVATARS = ['creator', 'planner', 'writer', 'bloom', 'cozy', 'cheery'];
 const OLD_AVATARS = ['scout', 'cartographer', 'backpacker', 'campfire', 'lookout', 'captain']; // ids saved by the first release
 const FREE_CHANNELS = [...CHANNELS.slice(1), 'other'];
 const DEFAULT_LINKS = { lynk: 'https://lynk.id/by.sunny', linkedin: 'https://www.linkedin.com/in/rimatsaniyah/', instagram: 'https://www.instagram.com/by.tsaniyah/' };
-const TINT = { web: 'var(--peach)', notion: 'var(--mauve)', pdf: 'var(--blush)', free: 'var(--butter)' };
+const TINT = { web: 'var(--peach)', notion: 'var(--mauve)', pdf: 'var(--blush)', sheet: 'color-mix(in srgb, var(--k-sheet) 26%, var(--card))', free: 'var(--butter)' };
 
 /* ═════════ 2. Translations ═════════ */
 const DICT = {
@@ -474,8 +475,8 @@ const DICT = {
     explore: 'Jelajahi Lagi', bannerT: 'Peluncuranmu terus bertumbuh!', bannerDone: 'Semua langkah sudah selesai!', bannerNew: 'Mulai petualangan produk pertamamu!', xy: '{x}/{y} selesai', bannerCta: 'Lihat Semua', overall: 'Progres keseluruhan',
     recent: 'Produk Terbaru',
     productsT: 'Produk', productsS: 'Semua judul dan progres peluncurannya.', addProduct: 'Tambah Produk', searchPh: 'Cari judul produk…',
-    noProductsT: 'Belum ada produk', noProducts: 'Tambahkan judul pertamamu dan pilih formatnya: Web App, Notion, atau PDF.', noMatchT: 'Tidak ketemu', noMatch: 'Tidak ada judul yang cocok dengan “{q}”.',
-    web: 'Web App', webS: 'Web', notion: 'Notion', notionS: 'Notion', pdf: 'PDF', pdfS: 'PDF', skipped: 'Dilewati',
+    noProductsT: 'Belum ada produk', noProducts: 'Tambahkan judul pertamamu dan pilih formatnya: Web App, Notion, PDF, atau Spreadsheet.', noMatchT: 'Tidak ketemu', noMatch: 'Tidak ada judul yang cocok dengan “{q}”.',
+    web: 'Web App', webS: 'Web', notion: 'Notion', notionS: 'Notion', pdf: 'PDF', pdfS: 'PDF', sheet: 'Spreadsheet', sheetS: 'Sheet', skipped: 'Dilewati',
     updated: 'Diperbarui {d}', openLynk: 'Lynk.id', progressOf: 'Progres {n}',
     back: 'Semua produk', edit: 'Edit', del: 'Hapus', tracks: 'Format produk', trackOn: 'Lacak {n}', openOnly: 'Hanya yang belum selesai',
     cTask: 'Checklist', cLink: 'Link', cDate: 'Tanggal post', cNote: 'Keterangan', linkPh: 'Tempel link…', notePh: 'Catatan singkat…', openLink: 'Buka link {n}', badUrl: 'Link ini belum valid. Contoh: https://lynk.id/by.sunny',
@@ -498,7 +499,7 @@ const DICT = {
     cancel: 'Batal', save: 'Simpan', undo: 'Urungkan', deleted: '“{n}” dihapus', restored: 'Data dikembalikan', added: '“{n}” ditambahkan', saved: 'Perubahan disimpan', trackDone: '{n} selesai 7/7. Keren!', saveFail: 'Penyimpanan browser penuh, jadi perubahan terakhir tidak tersimpan. Ekspor data, lalu hapus beberapa gambar.',
     mAddT: 'Produk baru', mAddS: 'Beri judul dan pilih format yang akan diluncurkan.', mEditT: 'Edit produk', fTitle: 'Judul produk', fTitlePh: 'mis. Day-Shine Planner', fLynk: 'Link Lynk.id (opsional)', fFormats: 'Format', eTitle: 'Isi judul produk dulu.', eFormat: 'Pilih minimal satu format.', eUrl: 'Link belum valid. Contoh: https://lynk.id/by.sunny',
     tour1T: 'Selamat datang di Sunny Tracker!', tour1: 'Aku teman barumu dari by.sunny. Aku akan menemanimu meluncurkan produk digital, selangkah demi selangkah.',
-    tour2T: 'Tambah judul produk', tour2: 'Tekan Tambah Produk, tulis judulnya, lalu lacak versi Web App, Notion, dan PDF. Format yang tidak dipakai bisa dilewati.',
+    tour2T: 'Tambah judul produk', tour2: 'Tekan Tambah Produk, tulis judulnya, lalu lacak versi Web App, Notion, PDF, dan Spreadsheet. Format yang tidak dipakai bisa dilewati.',
     tour3T: 'Centang, tempel, catat', tour3: 'Saat tugas dicentang, tanggal hari ini terisi otomatis. Simpan juga link post dan catatan singkat di baris yang sama.',
     tour4T: 'Ke mana saja dengan Flying Button', tour4: 'Tekan tombol bulat ini untuk membuka semua fitur, dari halaman mana pun.', tour4dT: 'Ke mana saja dari menu atas', tour4d: 'Semua fitur ada di menu ini. Di ponsel, menunya berubah menjadi Flying Button di pojok kiri bawah.',
     tour5T: 'Jadikan ini milikmu', tour5: 'Di Pengaturan kamu bisa ganti bahasa (ID/EN), memilih karakter, dan mencadangkan data ke JSON.',
@@ -529,8 +530,8 @@ const DICT = {
     explore: 'Explore More', bannerT: 'Your launches are growing!', bannerDone: 'Every step is done!', bannerNew: 'Start your first product adventure!', xy: '{x}/{y} done', bannerCta: 'Go Explore', overall: 'Overall progress',
     recent: 'Recent Products',
     productsT: 'Products', productsS: 'Every title and how its launch is going.', addProduct: 'Add Product', searchPh: 'Search product titles…',
-    noProductsT: 'No products yet', noProducts: 'Add your first title and choose its formats: Web App, Notion, or PDF.', noMatchT: 'Nothing found', noMatch: 'No title matches “{q}”.',
-    web: 'Web App', webS: 'Web', notion: 'Notion', notionS: 'Notion', pdf: 'PDF', pdfS: 'PDF', skipped: 'Skipped',
+    noProductsT: 'No products yet', noProducts: 'Add your first title and choose its formats: Web App, Notion, PDF, or Spreadsheet.', noMatchT: 'Nothing found', noMatch: 'No title matches “{q}”.',
+    web: 'Web App', webS: 'Web', notion: 'Notion', notionS: 'Notion', pdf: 'PDF', pdfS: 'PDF', sheet: 'Spreadsheet', sheetS: 'Sheet', skipped: 'Skipped',
     updated: 'Updated {d}', openLynk: 'Lynk.id', progressOf: '{n} progress',
     back: 'All products', edit: 'Edit', del: 'Delete', tracks: 'Product formats', trackOn: 'Track {n}', openOnly: 'Unfinished only',
     cTask: 'Checklist', cLink: 'Link', cDate: 'Post date', cNote: 'Notes', linkPh: 'Paste a link…', notePh: 'Short note…', openLink: 'Open link for {n}', badUrl: 'This link isn’t valid yet. Example: https://lynk.id/by.sunny',
@@ -553,7 +554,7 @@ const DICT = {
     cancel: 'Cancel', save: 'Save', undo: 'Undo', deleted: '“{n}” deleted', restored: 'Your data is back', added: '“{n}” added', saved: 'Changes saved', trackDone: '{n} is done, 7/7. Lovely!', saveFail: 'Browser storage is full, so the last change wasn’t saved. Export your data, then remove some images.',
     mAddT: 'New product', mAddS: 'Give it a title and choose the formats you’re launching.', mEditT: 'Edit product', fTitle: 'Product title', fTitlePh: 'e.g. Day-Shine Planner', fLynk: 'Lynk.id link (optional)', fFormats: 'Formats', eTitle: 'Add a product title first.', eFormat: 'Choose at least one format.', eUrl: 'This link isn’t valid. Example: https://lynk.id/by.sunny',
     tour1T: 'Welcome to Sunny Tracker!', tour1: 'I’m your new friend from by.sunny. I’ll keep you company as you launch your digital products, one step at a time.',
-    tour2T: 'Add a product title', tour2: 'Tap Add Product, write its title, then track the Web App, Notion, and PDF versions. Skip any format you don’t need.',
+    tour2T: 'Add a product title', tour2: 'Tap Add Product, write its title, then track the Web App, Notion, PDF, and Spreadsheet versions. Skip any format you don’t need.',
     tour3T: 'Check, paste, jot down', tour3: 'Checking off a task fills in today’s date for you. Save the post link and a short note on the same row.',
     tour4T: 'Go anywhere with the Flying Button', tour4: 'Tap this round button to open every feature, from any page.', tour4dT: 'Go anywhere from the top menu', tour4d: 'Every feature is in this menu. On your phone it becomes a Flying Button in the bottom left corner.',
     tour5T: 'Make it yours', tour5: 'In Settings you can switch language (ID/EN), pick your character, and back up your data as JSON.',
@@ -631,6 +632,7 @@ const ICON = {
   note: '<path d="M5 7h14M5 12h14M5 17h8"/>',
   web: '<rect class="f" x="3" y="4.500" width="18" height="15" rx="3.500"/><path d="M3 9.500h18M6.500 7h.1M9.500 7h.1"/>',
   notion: '<rect class="f" x="4" y="4" width="16" height="16" rx="3.500"/><path d="M9 16V8.500l6 7V8"/>',
+  sheet: '<rect class="f" x="3.500" y="4" width="17" height="16" rx="3.500"/><path d="M3.500 9.500h17M3.500 14.800h17M9.500 9.500V20"/>',
   pdf: '<path class="f" d="M6 5.500A2.500 2.500 0 0 1 8.500 3H14l5 5v10.500a2.500 2.500 0 0 1-2.500 2.500h-8A2.500 2.500 0 0 1 6 18.500Z"/><path d="M14 3v5h5M9.500 13h5M9.500 16.500h3"/>',
   home: '<path class="f" d="M4 11.500 12 4l8 7.500V18a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 18Z"/><path d="M9.500 20.500V15a2.500 2.500 0 0 1 5 0v5.500"/>',
   other: '<path class="f" d="M5 5.500h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7L7.500 21v-3.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M8 11.500h.1M12 11.500h.1M16 11.500h.1"/>',
@@ -763,7 +765,7 @@ function demoProducts() {
     return p;
   };
   const n = demoWord, list = [
-    make('demo-dayshine', 0, 'Day-Shine Planner', DEFAULT_LINKS.lynk, TRACKS, 2, {
+    make('demo-dayshine', 0, 'Day-Shine Planner', DEFAULT_LINKS.lynk, ['web', 'notion', 'pdf'], 2, {
       web: [[0, true, -9, 'https://dayshine-planner.netlify.app/'], [1, true, -8, DEFAULT_LINKS.lynk], [2, true, -5, '', n('Demo 60 detik, fokus ke fitur kalender', '60-second demo, focus on the calendar')], [3, true, -3], [4, false, 0, '', n('Pakai audio yang lembut', 'Use a soft audio track')], [5, false, 2]],
       notion: [[0, true, -4], [1, false, 1, '', n('Siapkan 3 mockup', 'Prepare 3 mockups')]],
       pdf: [[0, false, 5, '', 'A5 + A4']]
@@ -772,8 +774,9 @@ function demoProducts() {
       web: [[0, true, -6, 'https://elora-journal-tracker.netlify.app/'], [1, true, 0, DEFAULT_LINKS.lynk], [3, false, 0, '', n('Cerita di balik rak jurnal', 'The story behind the journal shelf')], [6, false, 3]],
       notion: [[0, false, 4]]
     }),
-    make('demo-suncash', 2, 'SunCash', '', ['web', 'pdf'], 46, {
-      web: [[0, true, -2], [1, false, 6]], pdf: [[0, false, null, '', n('Lembar anggaran bulanan', 'Monthly budget sheet')]]
+    make('demo-suncash', 2, 'SunCash', '', ['web', 'pdf', 'sheet'], 46, {
+      web: [[0, true, -2], [1, false, 6]], pdf: [[0, false, null, '', n('Lembar anggaran bulanan', 'Monthly budget sheet')]],
+      sheet: [[0, true, -1, '', 'Google Sheets + Excel'], [1, false, 7], [5, false, 10]]
     })
   ];
   [n('Planner harian untuk kalender, kebiasaan, dan jurnal.', 'A daily planner for your calendar, habits, and journal.'), n('Rak pribadi untuk film, buku, dan musik.', 'A personal shelf for films, books, and music.'), n('Catatan keuangan sederhana.', 'A simple money tracker.')].forEach((d, i) => { list[i].desc = d; });
@@ -852,7 +855,7 @@ const progress = list => {
   list.forEach(p => TRACKS.forEach(k => { if (p.tracks[k].active) { x += trackCount(p.tracks[k]); y += N; } }));
   return { x, y, p: y ? Math.round(x / y * 100) : 0 };
 };
-const itemLabel = (k, i) => t('i_' + CHANNELS[i], { n: t(k), s: k + 'nya' });
+const itemLabel = (k, i) => t('i_' + CHANNELS[i], { n: t(k), s: (k === 'sheet' ? 'spreadsheet' : k) + 'nya' });
 const allItems = (every) => S.products.flatMap(p => TRACKS.flatMap(k => p.tracks[k].active || every ? p.tracks[k].items.map((it, i) => ({ p, k, i, it })) : []));
 /* One list for everything that can be scheduled: checklist tasks ({p,k,i,it}) and free content ({c,p,it}). */
 const contentItems = () => S.contents.map(c => ({ c, it: c, p: product(c.productId) || null }));
@@ -950,7 +953,7 @@ const viewProducts = () => `<div class="page-head"><div><h1>${t('productsT')}</h
   <div class="search" role="search">${ico('search')}<input type="search" id="q" value="${esc(ui.q)}" placeholder="${t('searchPh')}" aria-label="${t('search')}" autocomplete="off"></div>
   <div id="plist">${productList()}</div>`;
 
-const tabInner = (p, k) => `${ico(k)}${t(k)} <small>${p.tracks[k].active ? `${trackCount(p.tracks[k])}/${N}` : '–'}</small>`;
+const tabInner = (p, k) => `${ico(k)}<span class="lg">${t(k)}</span><span class="sm">${t(k + 'S')}</span> <small>${p.tracks[k].active ? `${trackCount(p.tracks[k])}/${N}` : '–'}</small>`;
 const pheadProg = p => { const g = progress([p]); return `${barHTML(g.p, t('progressOf', { n: p.title }))}<span>${g.x}/${g.y} · ${g.p}%</span>`; };
 function itemRow(x) {
   const n = itemLabel(x.k, x.i), l = esc(n), u = safeUrl(x.it.url), kk = key(x);
@@ -1485,8 +1488,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && fabOpen()) closeFab(true);
   const tab = e.target.closest?.('[role=tab]');
   if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
-    const i = TRACKS.indexOf(tab.dataset.k) + (e.key === 'ArrowRight' ? 1 : 2);
-    $('#tab-' + TRACKS[i % 3]).click();
+    const i = TRACKS.indexOf(tab.dataset.k) + (e.key === 'ArrowRight' ? 1 : TRACKS.length - 1);
+    $('#tab-' + TRACKS[i % TRACKS.length]).click();
   }
 });
 const find = s => { const [id, k, i, field] = s.split('|');
