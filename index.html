@@ -288,7 +288,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:34px;text-overf
   .ev{pointer-events:auto;cursor:grab;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 4px;min-width:0;padding:3px 5px 4px;line-height:1.3;border-radius:8px;background:var(--card);border-left:3px solid var(--k);color:var(--ink);font-size:11px;font-weight:700;text-align:left} .ev em{grid-column:1/-1;font-style:normal;font-weight:500;color:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ev .ico{width:13px;height:13px} .ev span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ev:hover{background:var(--butter)} .ev.is-done em{text-decoration:line-through} .ev.is-done{color:var(--muted)}
   .tray .task{cursor:grab}
 }
-@media (min-width:768px) and (max-width:979.98px){.nav a{padding-inline:11px;font-size:13px}.brand{font-size:0;gap:0}.side{grid-template-columns:1fr 1fr}}
+@media (min-width:768px) and (max-width:979.98px){.top .nav a{padding-inline:clamp(7px,1.1vw,11px);font-size:13px}.brand{font-size:0;gap:0}.side{grid-template-columns:1fr 1fr}}
 @media (min-width:980px){.planwrap{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);align-items:start}.planwrap .strip{padding-inline:14px}.planwrap .side .task{padding-inline:14px}}
 
 /* ───────── Preview ───────── */
@@ -352,6 +352,28 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:34px;text-overf
 .fab-menu a:hover,.fab-menu button:hover,.fab-menu [aria-current]{background:var(--blush-soft)}
 .fab-menu span{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--c);flex:none}
 
+/* ───────── Status, ideas, garden ───────── */
+.stages{padding:16px 18px;margin-bottom:18px} .stages h2{font-size:15px;font-weight:800} .stages p{font-size:13.5px;margin:2px 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.steps button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:66px;padding:8px 4px;border-radius:18px;border:2px solid var(--line);font-weight:700;font-size:12.5px;line-height:1.2;color:var(--ink);text-align:center;transition:background-color .2s,border-color .2s}
+.steps button:hover{background:var(--blush-mist)} .steps .past{background:var(--blush-soft);border-color:transparent} .steps [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px} .board button{display:grid;justify-items:center;gap:2px;padding:11px 3px;border-radius:18px;color:var(--ink);transition:background-color .2s} .board button:hover{background:var(--blush-soft)}
+.board span{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--c)} .board b{font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums} .board small{font-size:12.5px;font-weight:600} .board .zero b{color:var(--muted)} .board em{display:none;max-width:100%;font-style:normal;font-size:12.5px;color:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage-sel{position:relative;z-index:1;min-height:44px;max-width:158px;padding:0 30px 0 14px;border-radius:999px;border:1px solid var(--line-strong);background-color:var(--card);font-weight:700;font-size:13px;color:var(--ink);cursor:pointer} .stage-sel.ctl{width:auto;display:inline-block;background-position:right 17px center,right 11px center} .stage-sel.is-done{background-color:var(--blush)}
+.pcard h2+small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px} .pfoot .links{display:flex;margin-right:-6px} .pfoot .links a{margin:0;padding-inline:8px;min-width:44px;justify-content:center}
+#stageChips{margin-bottom:16px} #stageChips .chip b{font-variant-numeric:tabular-nums;margin-left:5px;opacity:.8}
+.garden{overflow:hidden} .garden .plot{display:block;width:100%;height:auto;background:var(--sky)} .garden .in{padding:13px 18px 16px} .garden .in>p b{color:var(--ink)} .garden .in>p{font-size:14px}
+.mission{display:grid;gap:10px;margin-top:13px;padding:13px 14px;border-radius:18px;background:var(--blush-soft)} .mission h3{font-size:13px;font-weight:800} .mission p{font-weight:600;color:var(--ink);line-height:1.4} .mission .stack .btn-soft{background:var(--card)}
+.plot .new{animation:grow .7s var(--ease);transform-box:fill-box;transform-origin:50% 100%} @keyframes grow{from{transform:scale(0)}}
+.petals{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden} .petals svg{position:absolute;top:-40px;width:var(--w);left:var(--x);animation:fall var(--t) var(--d) linear both} @keyframes fall{to{transform:translate(var(--dx),calc(100vh + 80px)) rotate(540deg)}}
+:root{--sky:#FDF1EC} [data-theme=dark]{--sky:#3A2A31}
+.ideaform{padding:18px;margin-bottom:18px} .ideaform .stack{justify-content:flex-end} .ideaform .stack .btn-soft{margin-right:auto}
+.ideas{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)} .idea{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 12px;border-radius:22px 22px 22px 6px;background:var(--c);color:var(--ink)}
+.idea h2{font:italic 700 20px/1.25 var(--serif);font-variation-settings:"SOFT" 100;overflow-wrap:anywhere;padding-right:38px} .idea p{font-size:14px;color:var(--ink);overflow-wrap:anywhere;white-space:pre-line} .idea .pin{position:absolute;right:8px;top:8px} .idea .pin[aria-pressed=true] .f{fill-opacity:1;fill:#F0B64C}
+.idea .foot2{display:flex;align-items:center;gap:2px;margin-top:auto;padding-top:8px} .idea .btn{margin-right:auto} .idea .icon-btn:hover{background:color-mix(in srgb,var(--card) 55%,transparent)}
+@media (min-width:600px){.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(6,minmax(0,1fr))}.ideaform .form{grid-template-columns:1fr 1.3fr;align-items:start}.ideaform .stack{grid-column:1/-1}}
+@media (min-width:980px){.ideas{grid-template-columns:repeat(3,minmax(0,1fr))}.a-stage{grid-area:stage}.a-garden{grid-area:garden}.a-stage{display:flex;flex-direction:column}.a-stage .board{flex:1;grid-auto-rows:1fr;gap:8px;padding:12px}.board button{align-content:center;background:var(--blush-mist)}.board em{display:block}}
+
 /* ───────── Dialog, toast, tour ───────── */
 dialog{color:var(--body);border:0;padding:0}
 .modal{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 40px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow-lift);overflow:auto}
@@ -397,7 +419,7 @@ dialog{color:var(--body);border:0;padding:0}
 @media (min-width:980px){
   .a-plan .task{padding-block:9px} .banner-copy{width:50%}
   main{padding-top:14px}
-  .dash{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:22px;grid-template-areas:"hero plan" "tiles plan" "week week" "recent banner"}
+  .dash{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:22px;grid-template-areas:"hero plan" "tiles plan" "stage garden" "week week" "recent banner"}
   .a-hero{grid-area:hero;min-height:280px}.a-plan{grid-area:plan}.a-tiles{grid-area:tiles}.a-week{grid-area:week}.a-banner{grid-area:banner}.a-recent{grid-area:recent;min-width:0}
   .hero{padding-left:38px} .hero .scene{height:270px}
   .tile{padding-block:20px 17px;font-size:14px} .tile span{width:56px;height:56px} .tile .ico{width:29px;height:29px}
@@ -457,7 +479,9 @@ const N = CHANNELS.length;
 const AVATARS = ['creator', 'planner', 'writer', 'bloom', 'cozy', 'cheery'];
 const OLD_AVATARS = ['scout', 'cartographer', 'backpacker', 'campfire', 'lookout', 'captain']; // ids saved by the first release
 const FREE_CHANNELS = [...CHANNELS.slice(1), 'other'];
-const DEFAULT_LINKS = { lynk: 'https://lynk.id/by.sunny', linkedin: 'https://www.linkedin.com/in/rimatsaniyah/', instagram: 'https://www.instagram.com/by.tsaniyah/' };
+const DEFAULT_LINKS = { lynk: 'https://lynk.id/by.sunny', linkedin: 'https://www.linkedin.com/in/rimatsaniyah/', instagram: 'https://www.instagram.com/by.tsaniyah/', github: 'https://github.com/rimatsaniyah' };
+const STAGES = ['web', 'queue', 'notion', 'pdf', 'post', 'done']; // where a product is in the process
+const STAGE_ICON = { web: 'web', queue: 'clock', notion: 'notion', pdf: 'pdf', post: 'send', done: 'check' };
 const TINT = { web: 'var(--peach)', notion: 'var(--mauve)', pdf: 'var(--blush)', sheet: 'color-mix(in srgb, var(--k-sheet) 26%, var(--card))', free: 'var(--butter)' };
 
 /* ═════════ 2. Translations ═════════ */
@@ -491,15 +515,15 @@ const DICT = {
     upload: 'Unggah Foto', removePhoto: 'Hapus Foto', photoOk: 'Foto profil diperbarui', photoBad: 'File ini bukan gambar yang bisa dibaca. Coba JPG atau PNG.',
     profile: 'Profil', nick: 'Nama panggilan', bio: 'Bio', defBio: 'Kreator produk digital di Lynk.id',
     look: 'Tampilan', language: 'Bahasa', theme: 'Tema', light: 'Terang', dark: 'Gelap',
-    socials: 'Link sosial', socialsS: 'LinkedIn dan Instagram tampil di footer.', visit: 'Buka {n}',
+    socials: 'Link sosial', socialsS: 'LinkedIn, Instagram, dan GitHub tampil di footer.', visit: 'Buka {n}',
     data: 'Data & cadangan', dataS: 'Data hanya tersimpan di browser ini. Ekspor secara berkala supaya aman.', exp: 'Ekspor JSON', imp: 'Impor JSON', reset: 'Reset Data Demo', exported: 'Cadangan diunduh',
     help: 'Bantuan', helpS: 'Ulangi perkenalan singkat Sunny Tracker.', replay: 'Putar Ulang Mini-Tour',
     impT: 'Impor cadangan?', impS: 'File ini berisi {n} produk. Semua data saat ini akan diganti.', impGo: 'Ganti Data', impOk: 'Cadangan diimpor: {n} produk', impJson: 'File ini bukan JSON yang valid.', impShape: 'File ini bukan cadangan Sunny Tracker.',
-    resetT: 'Reset ke data demo?', resetS: 'Semua produk dan content plan akan diganti dengan data contoh. Profil dan pengaturan tidak berubah.', resetGo: 'Reset Data', resetOk: 'Data demo dipulihkan',
+    resetT: 'Reset ke data demo?', resetS: 'Semua produk, ide, content plan, dan kebun akan diganti dengan data contoh. Profil dan pengaturan tidak berubah.', resetGo: 'Reset Data', resetOk: 'Data demo dipulihkan',
     cancel: 'Batal', save: 'Simpan', undo: 'Urungkan', deleted: '“{n}” dihapus', restored: 'Data dikembalikan', added: '“{n}” ditambahkan', saved: 'Perubahan disimpan', trackDone: '{n} selesai 7/7. Keren!', saveFail: 'Penyimpanan browser penuh, jadi perubahan terakhir tidak tersimpan. Ekspor data, lalu hapus beberapa gambar.',
     mAddT: 'Produk baru', mAddS: 'Beri judul dan pilih format yang akan diluncurkan.', mEditT: 'Edit produk', fTitle: 'Judul produk', fTitlePh: 'mis. Day-Shine Planner', fLynk: 'Link Lynk.id (opsional)', fFormats: 'Format', eTitle: 'Isi judul produk dulu.', eFormat: 'Pilih minimal satu format.', eUrl: 'Link belum valid. Contoh: https://lynk.id/by.sunny',
     tour1T: 'Selamat datang di Sunny Tracker!', tour1: 'Aku teman barumu dari by.sunny. Aku akan menemanimu meluncurkan produk digital, selangkah demi selangkah.',
-    tour2T: 'Tambah judul produk', tour2: 'Tekan Tambah Produk, tulis judulnya, lalu lacak versi Web App, Notion, PDF, dan Spreadsheet. Format yang tidak dipakai bisa dilewati.',
+    tour2T: 'Tambah judul produk', tour2: 'Tekan Tambah Produk, tulis judulnya, lalu lacak versi Web App, Notion, PDF, dan Spreadsheet. Atur juga statusnya, dari Web sampai All Done. Masih berupa ide? Simpan dulu di halaman Ide.',
     tour3T: 'Centang, tempel, catat', tour3: 'Saat tugas dicentang, tanggal hari ini terisi otomatis. Simpan juga link post dan catatan singkat di baris yang sama.',
     tour4T: 'Ke mana saja dengan Flying Button', tour4: 'Tekan tombol bulat ini untuk membuka semua fitur, dari halaman mana pun.', tour4dT: 'Ke mana saja dari menu atas', tour4d: 'Semua fitur ada di menu ini. Di ponsel, menunya berubah menjadi Flying Button di pojok kiri bawah.',
     tour5T: 'Jadikan ini milikmu', tour5: 'Di Pengaturan kamu bisa ganti bahasa (ID/EN), memilih karakter, dan mencadangkan data ke JSON.',
@@ -515,6 +539,15 @@ const DICT = {
     fCover: 'Gambar sampul (opsional)', coverHint: 'Tampil di preview IG. Tanpa gambar, sampul dibuat otomatis dari judul.', photoHint: 'Tampil di katalog. Tanpa gambar, dipakai ilustrasi produk.', pickImg: 'Pilih Gambar', changeImg: 'Ganti Gambar', dropImg: 'Hapus gambar',
     photoT: 'Foto produk (opsional)',
     fPrice: 'Harga (opsional)', fPricePh: 'mis. Rp49.000', fDesc: 'Deskripsi singkat (opsional)', fDescPh: 'mis. Planner harian yang tenang dan rapi', catT: 'Katalog produk', catS: 'Lengkapi foto, harga, dan deskripsi lewat tombol edit.', soon: 'Segera', buy: 'Lihat di Lynk.id', addLink: 'Tambah link', editP: 'Edit {n}',
+    status: 'Status produk', statusSet: 'Status {n}: {s}', st_: 'Belum diatur', st_web: 'Web', st_queue: 'Antri Netlify', st_notion: 'Notion', st_pdf: 'PDF', st_post: 'NY Post', st_done: 'All Done',
+    sh_: 'Pilih status supaya kamu tahu produk ini sudah sampai mana.', sh_web: 'Versi web sedang dikerjakan.', sh_queue: 'Web sudah jadi, menunggu giliran naik ke Netlify.', sh_notion: 'Versi Notion sedang dikerjakan.', sh_pdf: 'Versi PDF sedang dikerjakan.', sh_post: 'Produknya siap, tinggal diposting.', sh_done: 'Semua beres. Saatnya dirayakan!',
+    doneLeft: 'All Done! Masih ada {n} langkah checklist yang belum dicentang.', noStageT: 'Belum ada di sini', noStage: 'Tidak ada produk dengan status ini.', stageOf: 'Status {n}',
+    navIdeas: 'Ide', ideasT: 'Ide Produk', ideasS: 'Simpan ide begitu muncul. Kalau sudah siap, jadikan produk.', iTitle: 'Judul ide', iTitlePh: 'mis. Planner Ramadan', iNote: 'Catatan (opsional)', iNotePh: 'Untuk siapa? Apa isinya?', iSave: 'Simpan Ide', iShuffle: 'Kocok Inspirasi', iSaved: 'Ide disimpan', iEdit: 'Edit ide', iMake: 'Jadikan Produk', iStar: 'Sematkan {n}', iEmptyT: 'Belum ada ide', iEmpty: 'Tulis satu ide di atas, atau tekan Kocok Inspirasi kalau sedang buntu.', eIdea: 'Isi judul idenya dulu.', delN: 'Hapus {n}',
+    spA: ['Planner', 'Tracker', 'Jurnal', 'Template', 'Checklist', 'Workbook', 'Kalender'], spB: ['keuangan', 'kebiasaan', 'belajar', 'menu mingguan', 'Ramadan', 'tidur', 'konten', 'baca buku', 'liburan', 'skripsi'], spC: ['mahasiswa', 'ibu muda', 'pekerja kantoran', 'freelancer', 'pemilik usaha kecil', 'pasangan baru', 'guru', 'kreator pemula'], spark: '{a} {b} untuk {c}',
+    garden: 'Kebun Sunny', gardenN: '{n} bunga mekar', gardenK: 'Kebun ke-{k}', gardenNext: '{m} langkah lagi untuk membuka kebun baru.', gardenFull: 'Kebun ini penuh! Langkah berikutnya membuka kebun baru.', gardenS: 'Satu langkah selesai, satu bunga mekar.', gardenAlt: 'Kebun dengan {n} bunga dan {b} kupu-kupu',
+    mission: 'Misi kecil hari ini', mNext: 'Ganti misi', mDo: 'Selesai', mUndo: 'Batalkan', mYay: 'Misi selesai! Seekor kupu-kupu datang ke kebunmu.',
+    missions: ['Foto meja kerjamu untuk Story.', 'Balas 3 komentar dengan hangat.', 'Tulis satu kalimat manfaat produkmu.', 'Rapikan satu folder desain.', 'Simpan 2 referensi Reels yang kamu suka.', 'Minta satu testimoni ke pembeli.', 'Tulis 3 ide hook untuk video.', 'Ganti satu gambar sampul di Preview.', 'Cek semua link di bio masih berfungsi.', 'Istirahat 10 menit tanpa HP.', 'Ceritakan di balik layar produkmu di Threads.', 'Catat satu ide produk baru.'],
+    fGit: 'Link GitHub (opsional)', eGit: 'Link belum valid. Contoh: https://github.com/nama/repo',
     next: 'Lanjut', prev: 'Kembali', skip: 'Lewati', finish: 'Mulai!', step: 'Langkah {x} dari {y}'
   },
   en: {
@@ -546,15 +579,15 @@ const DICT = {
     upload: 'Upload Photo', removePhoto: 'Remove Photo', photoOk: 'Profile photo updated', photoBad: 'This file isn’t a readable image. Try a JPG or PNG.',
     profile: 'Profile', nick: 'Nickname', bio: 'Bio', defBio: 'Digital product creator on Lynk.id',
     look: 'Appearance', language: 'Language', theme: 'Theme', light: 'Light', dark: 'Dark',
-    socials: 'Social links', socialsS: 'LinkedIn and Instagram appear in the footer.', visit: 'Open {n}',
+    socials: 'Social links', socialsS: 'LinkedIn, Instagram, and GitHub appear in the footer.', visit: 'Open {n}',
     data: 'Data & backup', dataS: 'Your data lives only in this browser. Export it regularly to keep it safe.', exp: 'Export JSON', imp: 'Import JSON', reset: 'Reset Demo Data', exported: 'Backup downloaded',
     help: 'Help', helpS: 'Replay the short introduction to Sunny Tracker.', replay: 'Replay Mini-Tour',
     impT: 'Import this backup?', impS: 'This file contains {n} products. All current data will be replaced.', impGo: 'Replace Data', impOk: 'Backup imported: {n} products', impJson: 'This file isn’t valid JSON.', impShape: 'This file isn’t a Sunny Tracker backup.',
-    resetT: 'Reset to demo data?', resetS: 'All products and your content plan will be replaced with sample data. Your profile and settings stay the same.', resetGo: 'Reset Data', resetOk: 'Demo data restored',
+    resetT: 'Reset to demo data?', resetS: 'All products, ideas, your content plan, and garden will be replaced with sample data. Your profile and settings stay the same.', resetGo: 'Reset Data', resetOk: 'Demo data restored',
     cancel: 'Cancel', save: 'Save', undo: 'Undo', deleted: '“{n}” deleted', restored: 'Your data is back', added: '“{n}” added', saved: 'Changes saved', trackDone: '{n} is done, 7/7. Lovely!', saveFail: 'Browser storage is full, so the last change wasn’t saved. Export your data, then remove some images.',
     mAddT: 'New product', mAddS: 'Give it a title and choose the formats you’re launching.', mEditT: 'Edit product', fTitle: 'Product title', fTitlePh: 'e.g. Day-Shine Planner', fLynk: 'Lynk.id link (optional)', fFormats: 'Formats', eTitle: 'Add a product title first.', eFormat: 'Choose at least one format.', eUrl: 'This link isn’t valid. Example: https://lynk.id/by.sunny',
     tour1T: 'Welcome to Sunny Tracker!', tour1: 'I’m your new friend from by.sunny. I’ll keep you company as you launch your digital products, one step at a time.',
-    tour2T: 'Add a product title', tour2: 'Tap Add Product, write its title, then track the Web App, Notion, PDF, and Spreadsheet versions. Skip any format you don’t need.',
+    tour2T: 'Add a product title', tour2: 'Tap Add Product, write its title, then track the Web App, Notion, PDF, and Spreadsheet versions. Set its status too, from Web to All Done. Still just an idea? Keep it on the Ideas page.',
     tour3T: 'Check, paste, jot down', tour3: 'Checking off a task fills in today’s date for you. Save the post link and a short note on the same row.',
     tour4T: 'Go anywhere with the Flying Button', tour4: 'Tap this round button to open every feature, from any page.', tour4dT: 'Go anywhere from the top menu', tour4d: 'Every feature is in this menu. On your phone it becomes a Flying Button in the bottom left corner.',
     tour5T: 'Make it yours', tour5: 'In Settings you can switch language (ID/EN), pick your character, and back up your data as JSON.',
@@ -570,6 +603,15 @@ const DICT = {
     fCover: 'Cover image (optional)', coverHint: 'Shown in the IG preview. Without one, a cover is made from the title.', photoHint: 'Shown in the catalog. Without one, the product illustration is used.', pickImg: 'Choose Image', changeImg: 'Change Image', dropImg: 'Remove image',
     photoT: 'Product photo (optional)',
     fPrice: 'Price (optional)', fPricePh: 'e.g. Rp49.000', fDesc: 'Short description (optional)', fDescPh: 'e.g. A calm and tidy daily planner', catT: 'Product catalog', catS: 'Add photos, prices, and descriptions with the edit button.', soon: 'Coming soon', buy: 'View on Lynk.id', addLink: 'Add link', editP: 'Edit {n}',
+    status: 'Product status', statusSet: '{n} status: {s}', st_: 'Not set', st_web: 'Web', st_queue: 'Netlify Queue', st_notion: 'Notion', st_pdf: 'PDF', st_post: 'NY Post', st_done: 'All Done',
+    sh_: 'Pick a status so you know how far this product has come.', sh_web: 'The web version is in progress.', sh_queue: 'The web app is built and waiting to go up on Netlify.', sh_notion: 'The Notion version is in progress.', sh_pdf: 'The PDF version is in progress.', sh_post: 'The product is ready; it just needs posting.', sh_done: 'Everything is done. Time to celebrate!',
+    doneLeft: 'All Done! {n} checklist steps are still unticked.', noStageT: 'Nothing here yet', noStage: 'No products have this status.', stageOf: '{n} status',
+    navIdeas: 'Ideas', ideasT: 'Product Ideas', ideasS: 'Save ideas as they come. When one is ready, turn it into a product.', iTitle: 'Idea title', iTitlePh: 'e.g. Ramadan planner', iNote: 'Notes (optional)', iNotePh: 'Who is it for? What’s inside?', iSave: 'Save Idea', iShuffle: 'Inspire Me', iSaved: 'Idea saved', iEdit: 'Edit idea', iMake: 'Make It a Product', iStar: 'Pin {n}', iEmptyT: 'No ideas yet', iEmpty: 'Write one above, or press Inspire Me if you’re stuck.', eIdea: 'Enter an idea title first.', delN: 'Delete {n}',
+    spA: ['planner', 'tracker', 'journal', 'template', 'checklist', 'workbook', 'calendar'], spB: ['Budget', 'Habit', 'Study', 'Meal', 'Ramadan', 'Sleep', 'Content', 'Reading', 'Travel', 'Thesis'], spC: ['students', 'new moms', 'office workers', 'freelancers', 'small business owners', 'newlyweds', 'teachers', 'new creators'], spark: '{b} {a} for {c}',
+    garden: 'Sunny Garden', gardenN: '{n} flowers in bloom', gardenK: 'Garden {k}', gardenNext: '{m} more steps to open a new garden.', gardenFull: 'This garden is full! The next step opens a new one.', gardenS: 'Every finished step grows a flower.', gardenAlt: 'A garden with {n} flowers and {b} butterflies',
+    mission: 'Today’s little mission', mNext: 'Swap mission', mDo: 'Done', mUndo: 'Undo', mYay: 'Mission complete! A butterfly moved into your garden.',
+    missions: ['Take a photo of your desk for a Story.', 'Reply warmly to 3 comments.', 'Write one sentence on how your product helps.', 'Tidy one design folder.', 'Save 2 Reels you love as references.', 'Ask one customer for a review.', 'Write 3 video hook ideas.', 'Change one cover image in Preview.', 'Check that every link in your bio works.', 'Take a 10-minute break without your phone.', 'Share a behind-the-scenes story on Threads.', 'Note down one new product idea.'],
+    fGit: 'GitHub link (optional)', eGit: 'This link isn’t valid. Example: https://github.com/name/repo',
     next: 'Next', prev: 'Back', skip: 'Skip', finish: 'Let’s go!', step: 'Step {x} of {y}'
   }
 };
@@ -611,6 +653,11 @@ const shortUrl = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 /* ═════════ 4. Icons & illustrations ═════════ */
 const ICON = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+  clock: '<circle class="f" cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+  send: '<path class="f" d="M20.500 3.500 3.500 10l6.500 3.500L13.500 20Z"/><path d="m10 13.500 4.500-4.500"/>',
+  bulb: '<path class="f" d="M9 16.500c0-2-3-3.400-3-7a6 6 0 0 1 12 0c0 3.600-3 5-3 7Z"/><path d="M9.500 20h5"/>',
+  dice: '<rect class="f" x="4" y="4" width="16" height="16" rx="4.500"/><path d="M8.500 8.500v.1M15.500 8.500v.1M12 12v.1M8.500 15.500v.1M15.500 15.500v.1" stroke-width="2.400"/>',
+  github: '<path class="f" d="M9 20.500v-3.200c-3.300.6-4-1.500-4.300-2.400M15 20.500v-3.600c0-1-.1-1.400-.5-1.900 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200c.2-.6.5-1.800-.1-3.300 0 0-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.200 5.400 2.500 5.400 2.500c-.6 1.500-.3 2.700-.1 3.300A4.600 4.600 0 0 0 4 9c0 4.600 2.700 5.700 5.500 6-.4.400-.6 1-.5 1.900v3.600"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   right: '<path d="m9 5 7 7-7 7"/>', arrow: '<path d="M4 12h15M13 6l6 6-6 6"/>', left: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
   folder: '<path class="f" d="M3 7.5A2.5 2.5 0 0 1 5.500 5h3.300a2 2 0 0 1 1.500.7L11.700 7.300H18.500A2.500 2.500 0 0 1 21 9.800v7.200a2.500 2.500 0 0 1-2.500 2.500h-13A2.500 2.500 0 0 1 3 17Z"/><path d="M3 11h18"/>',
@@ -734,9 +781,16 @@ function cover(p) {
 /* ═════════ 5. State ═════════ */
 const blankItem = () => ({ done: false, url: '', date: '', note: '', doneOn: '', auto: false, img: '' });
 const newProduct = (title, lynk, active) => ({
-  id: uid(), title, lynk, photo: '', price: '', desc: '', openOnly: false, updatedAt: Date.now(),
+  id: uid(), title, lynk, github: '', stage: ['web', 'notion', 'pdf'].find(k => active.includes(k)) || '', photo: '', price: '', desc: '', openOnly: false, updatedAt: Date.now(),
   tracks: Object.fromEntries(TRACKS.map(k => [k, { active: active.includes(k), items: CHANNELS.map(blankItem) }]))
 });
+const newIdea = (title, note) => ({ id: 'i' + uid(), title, note, pin: false });
+const demoIdeas = () => {
+  const n = demoWord, list = [newIdea(n('Planner Ramadan 30 hari', '30-day Ramadan planner'), n('Target ibadah, menu sahur, dan jurnal syukur.', 'Worship goals, suhoor menus, and a gratitude journal.')), newIdea(n('Tracker baca buku', 'Reading tracker'), n('Rak buku, kutipan favorit, dan target bulanan.', 'A bookshelf, favourite quotes, and monthly goals.')), newIdea(n('Kalender konten UMKM', 'Content calendar for small shops'), '')];
+  list[0].pin = true;
+  return list;
+};
+const freshFun = () => ({ date: '', m: 0, done: false, stars: 2 });
 const demoWord = (a, b) => S && S.settings.lang === 'en' ? b : a;
 const newContent = o => ({ id: 'c' + uid(), title: '', channel: 'feed', productId: '', done: false, url: '', date: '', note: '', doneOn: '', auto: false, img: '', ...o });
 function demoContents() {
@@ -779,14 +833,14 @@ function demoProducts() {
       sheet: [[0, true, -1, '', 'Google Sheets + Excel'], [1, false, 7], [5, false, 10]]
     })
   ];
-  [n('Planner harian untuk kalender, kebiasaan, dan jurnal.', 'A daily planner for your calendar, habits, and journal.'), n('Rak pribadi untuk film, buku, dan musik.', 'A personal shelf for films, books, and music.'), n('Catatan keuangan sederhana.', 'A simple money tracker.')].forEach((d, i) => { list[i].desc = d; });
+  [n('Planner harian untuk kalender, kebiasaan, dan jurnal.', 'A daily planner for your calendar, habits, and journal.'), n('Rak pribadi untuk film, buku, dan musik.', 'A personal shelf for films, books, and music.'), n('Catatan keuangan sederhana.', 'A simple money tracker.')].forEach((d, i) => { list[i].desc = d; list[i].stage = ['post', 'queue', 'pdf'][i]; });
   return list;
 }
 let S = null;
 const freshState = () => ({
   version: 1, hasSeenTour: false,
   settings: { lang: 'id', theme: 'light', name: 'Sunny', bio: '', avatar: 'creator', photo: '', links: { ...DEFAULT_LINKS } },
-  products: demoProducts(), contents: demoContents(), themes: {}
+  products: demoProducts(), contents: demoContents(), ideas: demoIdeas(), fun: freshFun(), themes: {}
 });
 
 /* Rebuilds trusted state from any JSON. Throws when it is not a Sunny Tracker file. */
@@ -802,7 +856,7 @@ function normalize(raw) {
     let id = /^[\w-]{1,40}$/.test(p.id) ? p.id : uid();
     if (seen.has(id)) id = uid();
     seen.add(id);
-    const out = { id, title: p.title.trim().slice(0, 120), lynk: safeUrl(str(p.lynk, 2000)), photo: pic(p.photo), price: str(p.price, 30), desc: str(p.desc, 140), openOnly: p.openOnly === true, updatedAt: Number.isFinite(p.updatedAt) ? Math.min(Math.max(p.updatedAt, 0), Date.now()) : Date.now(), tracks: {} };
+    const out = { id, title: p.title.trim().slice(0, 120), lynk: safeUrl(str(p.lynk, 2000)), github: safeUrl(str(p.github, 2000)), stage: STAGES.includes(p.stage) ? p.stage : '', photo: pic(p.photo), price: str(p.price, 30), desc: str(p.desc, 140), openOnly: p.openOnly === true, updatedAt: Number.isFinite(p.updatedAt) ? Math.min(Math.max(p.updatedAt, 0), Date.now()) : Date.now(), tracks: {} };
     if ([0, 1, 2, 3].includes(p.cover)) out.cover = p.cover;
     TRACKS.forEach(k => {
       const tr = obj(p.tracks[k]) ? p.tracks[k] : { active: false };
@@ -820,16 +874,24 @@ function normalize(raw) {
     seen.add(id);
     return { id, title: str(c.title, 120).trim(), channel: FREE_CHANNELS.includes(c.channel) ? c.channel : 'other', productId: /^[\w-]{1,40}$/.test(c.productId) ? c.productId : '', done: c.done === true, url: str(c.url, 2000), date: day(c.date), note: str(c.note, 500), doneOn: day(c.doneOn), auto: c.auto === true, img: pic(c.img) };
   });
+  const ideas = (Array.isArray(raw.ideas) ? raw.ideas : []).filter(i => obj(i) && str(i.title, 120).trim()).map(i => {
+    let id = /^[\w-]{1,40}$/.test(i.id) ? i.id : 'i' + uid();
+    if (seen.has(id)) id = 'i' + uid();
+    seen.add(id);
+    return { id, title: str(i.title, 120).trim(), note: str(i.note, 300), pin: i.pin === true };
+  });
+  const f = obj(raw.fun) ? raw.fun : {}, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max ? v : 0;
+  const fun = { date: day(f.date), m: whole(f.m, DICT.id.missions.length - 1), done: f.done === true, stars: whole(f.stars, 1e6) };
   const themes = Object.fromEntries(Object.entries(obj(raw.themes) ? raw.themes : {}).filter(([k, v]) => /^\d{4}-\d{2}$/.test(k) && typeof v === 'string' && v).map(([k, v]) => [k, v.slice(0, 100)]));
   const s = obj(raw.settings) ? raw.settings : {}, l = obj(s.links) ? s.links : {};
   const link = k => typeof l[k] === 'string' ? safeUrl(l[k]) : DEFAULT_LINKS[k];
   return {
-    version: 1, hasSeenTour: raw.hasSeenTour === true, products, contents, themes,
+    version: 1, hasSeenTour: raw.hasSeenTour === true, products, contents, ideas, fun, themes,
     settings: {
       lang: s.lang === 'en' ? 'en' : 'id', theme: s.theme === 'dark' ? 'dark' : 'light',
       name: str(s.name, 40).trim() || 'Sunny', bio: str(s.bio, 160), avatar: AVATARS.includes(s.avatar) ? s.avatar : AVATARS[Math.max(0, OLD_AVATARS.indexOf(s.avatar))],
       photo: pic(s.photo),
-      links: { lynk: link('lynk'), linkedin: link('linkedin'), instagram: link('instagram') }
+      links: { lynk: link('lynk'), linkedin: link('linkedin'), instagram: link('instagram'), github: link('github') }
     }
   };
 }
@@ -848,6 +910,7 @@ function save() {
 const saveSoon = () => { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); };
 const flush = () => { if (saveTimer) save(); };
 
+const idea = id => S.ideas.find(i => i.id === id);
 const product = id => S.products.find(p => p.id === id);
 const trackCount = tr => tr.items.filter(i => i.done).length;
 const progress = list => {
@@ -886,7 +949,7 @@ const emptyHTML = (h, p, btn = '') => `<div class="empty"><div class="art"><svg 
 const addBtn = () => `<button class="btn btn-main" type="button" data-act="add" id="addProduct">${ico('plus')}${t('addProduct')}</button>`;
 
 /* ═════════ 7. Views ═════════ */
-const ui = { q: '', fFormat: 'all', fChannel: 'all', showNone: false, showTray: false, day: '', month: '', planP: '', planV: 'cal', igDone: false };
+const ui = { q: '', fFormat: 'all', fChannel: 'all', showNone: false, showTray: false, day: '', month: '', planP: '', planV: 'cal', igDone: false, stage: 'all' };
 
 function planItems() {
   const now = today(), all = entries(), open = all.filter(x => !x.it.done);
@@ -923,6 +986,8 @@ function viewDashboard() {
     <button class="tile" type="button" data-act="add" style="--c:var(--mauve)"><span>${ico('palette')}</span>${t('tAdd')}</button>
     <a class="tile" href="#/vault" style="--c:var(--peach)"><span>${ico('star')}</span>${t('tVault')}</a>
   </nav>
+  <section class="a-stage" aria-labelledby="boardT"><div class="sec"><h2 id="boardT">${t('status')}</h2><a class="more" href="#/ideas">${t('ideasT')}${ico('right')}</a></div>${stageBoard()}</section>
+  <section class="a-garden" aria-labelledby="gardT"><div class="sec" style="min-height:44px"><h2 id="gardT">${t('garden')} ${SPARK}</h2></div><div class="garden card" id="garden">${gardenHTML()}</div></section>
   <section class="a-week" aria-labelledby="weekT"><div class="sec"><h2 id="weekT">${t('week')}</h2><a class="more" href="#/plan">${t('openPlan')}${ico('right')}</a></div>${weekStrip()}</section>
   <section class="a-banner" aria-labelledby="expT">
     <div class="sec"><h2 id="expT" class="more" style="font-size:17px;font-weight:800">${t('explore')} ${SPARK}</h2></div>
@@ -939,18 +1004,20 @@ function viewDashboard() {
 
 const lynkOf = p => p.lynk || TRACKS.filter(k => p.tracks[k].active).map(k => safeUrl(p.tracks[k].items[1].url)).find(Boolean) || '';
 function productList() {
-  const q = ui.q.trim().toLowerCase(), list = byRecent().filter(p => p.title.toLowerCase().includes(q));
+  const q = ui.q.trim().toLowerCase(), list = byRecent().filter(p => p.title.toLowerCase().includes(q) && (ui.stage === 'all' || p.stage === ui.stage));
   if (!S.products.length) return `<div class="card">${emptyHTML(t('noProductsT'), t('noProducts'))}</div>`;
+  if (!list.length && !q) return `<div class="card">${emptyHTML(t('noStageT'), t('noStage'))}</div>`;
   if (!list.length) return `<div class="card">${emptyHTML(t('noMatchT'), esc(t('noMatch', { q: ui.q.trim() })))}</div>`;
   return `<ul class="plist">${list.map(p => {
     const g = progress([p]), lynk = lynkOf(p);
-    return `<li class="pcard card">${cover(p)}<div><h2><a href="#/product/${p.id}">${esc(p.title)}</a></h2>
+    return `<li class="pcard card">${cover(p)}<div><h2><a href="#/product/${p.id}">${esc(p.title)}</a></h2><small>${t('updated', { d: relDay(iso(new Date(p.updatedAt))) })}</small>
       <div class="prog">${barHTML(g.p, t('progressOf', { n: p.title }))}<span>${g.p}%</span></div>${trackPills(p)}</div>
-      <div class="pfoot"><span>${t('updated', { d: relDay(iso(new Date(p.updatedAt))) })}</span>${lynk ? `<a href="${esc(lynk)}" target="_blank" rel="noopener noreferrer">${ico('lynk')}${t('openLynk')}${ico('out')}</a>` : ''}</div></li>`;
+      <div class="pfoot">${stageSelect(p)}<span class="links">${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ${esc(p.title)}">${ico('github')}</a>` : ''}${lynk ? `<a href="${esc(lynk)}" target="_blank" rel="noopener noreferrer">${ico('lynk')}${t('openLynk')}</a>` : ''}</span></div></li>`;
   }).join('')}</ul>`;
 }
 const viewProducts = () => `<div class="page-head"><div><h1>${t('productsT')}</h1><p>${t('productsS')}</p></div>${addBtn()}</div>
   <div class="search" role="search">${ico('search')}<input type="search" id="q" value="${esc(ui.q)}" placeholder="${t('searchPh')}" aria-label="${t('search')}" autocomplete="off"></div>
+  <div class="chips" id="stageChips" role="group" aria-label="${t('status')}">${stageChips()}</div>
   <div id="plist">${productList()}</div>`;
 
 const tabInner = (p, k) => `${ico(k)}<span class="lg">${t(k)}</span><span class="sm">${t(k + 'S')}</span> <small>${p.tracks[k].active ? `${trackCount(p.tracks[k])}/${N}` : '–'}</small>`;
@@ -968,7 +1035,8 @@ function viewProduct(id, tab) {
   const tr = p.tracks[k], n = t(k);
   return `<a class="back" href="#/products">${ico('left')}${t('back')}</a>
   <section class="phead card">${cover(p)}<div><h1>${esc(p.title)}</h1><div class="prog" id="pprog">${pheadProg(p)}</div></div>
-    <div class="pacts">${p.lynk ? `<a class="btn btn-soft" href="${esc(p.lynk)}" target="_blank" rel="noopener noreferrer">${ico('lynk')}${t('openLynk')}</a>` : ''}<button class="btn btn-line" type="button" data-act="edit" data-id="${p.id}">${ico('pen')}${t('edit')}</button><button class="btn btn-line btn-warn" type="button" data-act="delete" data-id="${p.id}">${ico('trash')}${t('del')}</button></div></section>
+    <div class="pacts">${p.lynk ? `<a class="btn btn-soft" href="${esc(p.lynk)}" target="_blank" rel="noopener noreferrer">${ico('lynk')}${t('openLynk')}</a>` : ''}${p.github ? `<a class="btn btn-soft" href="${esc(p.github)}" target="_blank" rel="noopener noreferrer">${ico('github')}GitHub</a>` : ''}<button class="btn btn-line" type="button" data-act="edit" data-id="${p.id}">${ico('pen')}${t('edit')}</button><button class="btn btn-line btn-warn" type="button" data-act="delete" data-id="${p.id}">${ico('trash')}${t('del')}</button></div></section>
+  ${stageSteps(p)}
   <div class="tabs" role="tablist" aria-label="${t('tracks')}">${TRACKS.map(x => `<button class="tab" type="button" role="tab" id="tab-${x}" aria-controls="panel" aria-selected="${x === k}" tabindex="${x === k ? 0 : -1}" data-act="tab" data-id="${p.id}" data-k="${x}">${tabInner(p, x)}</button>`).join('')}</div>
   <section class="panel card" role="tabpanel" id="panel" aria-labelledby="tab-${k}">
     <div class="phat"><label class="switch"><input type="checkbox" role="switch" data-active="${p.id}|${k}" ${tr.active ? 'checked' : ''}>${t('trackOn', { n })}</label>
@@ -1099,6 +1167,81 @@ function viewVault() {
     <div class="filters">${chips('fFormat', [['all', t('all')], ...TRACKS.map(k => [k, t(k)]), ['free', t('freeS')]])}${chips('fChannel', [['all', t('all')], ...CHANNELS.slice(1).map(c => [c, t('c_' + c)])])}</div><div id="vlist">${vaultList()}</div>`;
 }
 
+/* ───────── Status ───────── */
+const stageName = s => t('st_' + s);
+const stageChips = () => {
+  const n = s => S.products.filter(p => p.stage === s).length;
+  return [['all', t('all'), S.products.length], ...STAGES.map(s => [s, stageName(s), n(s)]), ...(n('') || ui.stage === '' ? [['', stageName(''), n('')]] : [])].map(([v, l, c]) => `<button class="chip" type="button" data-act="stage-filter" data-v="${v}" aria-pressed="${ui.stage === v}">${l}<b>${c}</b></button>`).join('');
+};
+const stageSelect = p => `<select class="ctl stage-sel ${p.stage === 'done' ? 'is-done' : ''}" data-stage="${p.id}" aria-label="${esc(t('stageOf', { n: p.title }))}">${['', ...STAGES].map(s => `<option value="${s}" ${p.stage === s ? 'selected' : ''}>${stageName(s)}</option>`).join('')}</select>`;
+const stageSteps = p => { const at = STAGES.indexOf(p.stage); return `<section class="stages card" aria-labelledby="stageT"><h2 id="stageT">${t('status')}</h2><p>${t('sh_' + p.stage)}</p><div class="steps" role="group" aria-labelledby="stageT">${STAGES.map((s, i) => `<button type="button" class="${i < at ? 'past' : ''}" data-act="stage" data-id="${p.id}" data-v="${s}" aria-pressed="${s === p.stage}">${ico(STAGE_ICON[s])}${stageName(s)}</button>`).join('')}</div></section>`; };
+function setStage(id, v) {
+  const p = product(id), old = p.stage;
+  if (old === v) return false;
+  p.stage = v; p.updatedAt = Date.now();
+  if (!save()) { p.stage = old; return false; }
+  const g = progress([p]), left = g.y - g.x;
+  if (v === 'done') petals();
+  toast(v === 'done' && left ? t('doneLeft', { n: left }) : t('statusSet', { n: p.title, s: stageName(v) }), () => { const q = product(id); if (q) { q.stage = old; save(); render(true); } });
+  return true;
+}
+const stageBoard = () => `<div class="board card">${STAGES.map((s, i) => { const l = byRecent().filter(p => p.stage === s), n = l.length; return `<button type="button" class="${n ? '' : 'zero'}" data-act="stage-go" data-v="${s}"><span style="--c:var(--${['peach', 'butter', 'mauve', 'blush', 'blush-soft', 'butter'][i]})">${ico(STAGE_ICON[s])}</span><b>${n}</b><small>${stageName(s)}</small>${l.slice(0, 2).map(p => `<em>${esc(p.title)}</em>`).join('')}</button>`; }).join('')}</div>`;
+
+/* ───────── Garden: one flower per finished step, one butterfly per finished mission ───────── */
+const BED = 24;
+const dayHash = d => [...d].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const mission = () => S.fun.date === today() ? S.fun : { ...S.fun, date: today(), m: dayHash(today()) % DICT.id.missions.length, done: false };
+const bloomCount = () => entries().filter(x => x.it.done).length;
+function gardenHTML(grow) {
+  const n = bloomCount(), k = Math.max(1, Math.ceil(n / BED)), here = n - (k - 1) * BED, bugs = Math.min(S.fun.stars, 6), m = mission();
+  const plants = Array.from({ length: here }, (_, i) => {
+    const row = Math.floor(i / 8), x = 20 + (i % 8) * 30 + [0, 14, 5][row] + (i * 7 % 5), y = 92 + row * 21 + (i * 5 % 7), h = 22 + (i * 11 % 10), c = [A.pink, A.cream, A.rose, A.butter][(i * 3 + k) % 4];
+    return { y, svg: `<g class="${grow && i === here - 1 ? 'new' : ''}"><path d="M${x} ${y}V${y - h}M${x} ${y - 5}c-6 0-8-3-9-7M${x} ${y - 8}c6 0 8-3 9-7" fill="none" stroke="#7D8A5A" stroke-width="2.600" stroke-linecap="round"/>${flower(x, y - h, 8, c, i % 3 ? 5 : 4, c === A.butter ? A.cream : A.butter, i * 25)}</g>` };
+  }).sort((a, b) => a.y - b.y).map(p => p.svg).join('');
+  const fly = Array.from({ length: bugs }, (_, i) => `<g transform="translate(${34 + i * 38} ${22 + i * 17 % 29}) rotate(${i % 2 ? 14 : -14})"><path d="M0 0c-3-9-13-9-12-1 1 5 7 6 12 1ZM0 0c3-9 13-9 12-1-1 5-7 6-12 1ZM0 1c-6 0-9 5-6 8 3 2 6-2 6-8ZM0 1c6 0 9 5 6 8-3 2-6-2-6-8Z" fill="${i % 2 ? A.butter : A.pink}" ${st(1.700)}/></g>`).join('');
+  return `<svg class="plot" viewBox="0 0 360 156" role="img" aria-label="${t('gardenAlt', { n: here, b: bugs })}"><path d="M0 84C70 62 130 92 200 76s110-14 160 0v80H0Z" fill="#C9CBA0"/><path d="M0 112c80-16 150 10 220-2s100-8 140 0v46H0Z" fill="#B4B985"/>${star4(250, 20, 6)}${star4(345, 44, 5)}${fly}<g transform="translate(262 52) scale(.8)">${girl(S.settings.avatar, false)}</g>${plants}</svg>
+    <div class="in"><p><b>${t('gardenN', { n })} · ${t('gardenK', { k })}</b></p><p>${!n ? t('gardenS') : here === BED ? t('gardenFull') : t('gardenNext', { m: BED - here + 1 })}</p>
+    <div class="mission"><h3>${t('mission')}</h3><p>${t('missions')[m.m]}</p><div class="stack"><button class="btn sm ${m.done ? 'btn-soft' : 'btn-main'}" type="button" data-act="mission-done">${ico(m.done ? 'reset' : 'check')}${t(m.done ? 'mUndo' : 'mDo')}</button>${m.done ? '' : `<button class="btn btn-soft sm" type="button" data-act="mission-next">${ico('dice')}${t('mNext')}</button>`}</div></div></div>`;
+}
+function petals() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const box = document.createElement('div'), r = (a, b) => a + Math.random() * (b - a);
+  box.className = 'petals'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = Array.from({ length: 30 }, (_, i) => `<svg viewBox="0 0 24 24" style="--w:${r(16, 32)}px;--x:${r(0, 97)}%;--t:${r(1.7, 3)}s;--d:${r(0, .6)}s;--dx:${r(-70, 70)}px">${i % 4 ? flower(12, 12, 10, [A.pink, A.cream, A.rose][i % 3], 5) : star4(12, 12, 10)}</svg>`).join('');
+  document.body.append(box); setTimeout(() => box.remove(), 3800);
+}
+
+/* ───────── Ideas ───────── */
+const spark = () => { const one = k => { const l = t(k); return l[Math.floor(Math.random() * l.length)]; }; return t('spark', { a: one('spA'), b: one('spB'), c: one('spC') }); };
+const ideaList = () => !S.ideas.length ? `<div class="card">${emptyHTML(t('iEmptyT'), t('iEmpty'))}</div>` : `<ul class="ideas">${[...S.ideas].sort((a, b) => b.pin - a.pin).map(i => `<li class="idea" style="--c:var(--${['peach', 'blush', 'mauve', 'butter'][dayHash(i.id) % 4]})"><h2>${esc(i.title)}</h2>${i.note ? `<p>${esc(i.note)}</p>` : ''}
+    <button class="icon-btn pin" type="button" data-act="idea-pin" data-id="${i.id}" aria-pressed="${i.pin}" aria-label="${esc(t('iStar', { n: i.title }))}">${ico('star')}</button>
+    <div class="foot2"><button class="btn btn-main sm" type="button" data-act="idea-make" data-id="${i.id}">${ico('folder')}${t('iMake')}</button><button class="icon-btn" type="button" data-act="idea-edit" data-id="${i.id}" aria-label="${esc(t('editEntry', { n: i.title }))}">${ico('pen')}</button><button class="icon-btn" type="button" data-act="idea-del" data-id="${i.id}" aria-label="${esc(t('delN', { n: i.title }))}">${ico('trash')}</button></div></li>`).join('')}</ul>`;
+const viewIdeas = () => `<div class="page-head"><div><h1>${t('ideasT')}</h1><p>${t('ideasS')}</p></div></div>
+  <form class="ideaform card" id="ideaForm" novalidate><div class="form">${field('i-title', t('iTitle'), `<input class="ctl" id="i-title" maxlength="120" placeholder="${t('iTitlePh')}" autocomplete="off" aria-describedby="e-i-title">`, 1)}${field('i-note', t('iNote'), `<input class="ctl" id="i-note" maxlength="300" placeholder="${t('iNotePh')}" autocomplete="off">`)}
+  <div class="stack"><button class="btn btn-soft" type="button" data-act="idea-spark">${ico('dice')}${t('iShuffle')}</button><button class="btn btn-main" type="submit">${ico('plus')}${t('iSave')}</button></div></div></form><div id="ideaList">${ideaList()}</div>`;
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'ideaForm') return;
+  e.preventDefault();
+  const title = $('#i-title').value.trim();
+  $('#e-i-title').textContent = title ? '' : t('eIdea');
+  if (!title) return $('#i-title').focus();
+  S.ideas.unshift(newIdea(title, $('#i-note').value.trim()));
+  if (!save()) return S.ideas.shift();
+  e.target.reset(); $('#ideaList').innerHTML = ideaList(); toast(t('iSaved')); $('#i-title').focus();
+});
+function ideaForm(i) {
+  modal.dataset.form = '1';
+  modal.innerHTML = `<form novalidate><h2 id="modalTitle">${t('iEdit')}</h2><p class="lead"></p><div class="form">${field('m-it', t('iTitle'), `<input class="ctl" id="m-it" maxlength="120" value="${esc(i.title)}" autocomplete="off">`, 1)}${field('m-in', t('iNote'), `<textarea class="ctl" id="m-in" rows="3" maxlength="300" placeholder="${t('iNotePh')}">${esc(i.note)}</textarea>`)}</div>
+    <div class="ends"><button class="btn btn-soft" type="button" data-act="modal-close">${t('cancel')}</button><button class="btn btn-main" type="submit">${t('save')}</button></div></form>`;
+  $('form', modal).onsubmit = e => {
+    e.preventDefault();
+    const title = $('#m-it').value.trim(), note = $('#m-in').value.trim();
+    if (!title) { $('#e-m-it').textContent = t('eIdea'); return $('#m-it').focus(); }
+    modal.close(); undoable(() => Object.assign(i, { title, note }), t('saved'));
+  };
+  modal.showModal(); $('#m-it').focus();
+}
+
 const whoHTML = () => `<span class="avatar">${avatarHTML()}</span><div style="min-width:0"><h2>${esc(S.settings.name)}</h2><p>${esc(S.settings.bio || t('defBio'))}</p></div>`;
 function viewSettings() {
   const s = S.settings;
@@ -1114,7 +1257,7 @@ function viewSettings() {
       <div><label class="label" for="s-bio">${t('bio')}</label><textarea class="ctl" id="s-bio" data-profile="bio" maxlength="160" rows="2" placeholder="${t('defBio')}">${esc(s.bio)}</textarea></div></div></section>
     </div><div class="col">
     <section class="set card" id="setLook"><h2>${t('look')}</h2>${seg('lang', t('language'), [['id', 'ID'], ['en', 'EN']])}${seg('theme', t('theme'), [['light', t('light'), 'sun'], ['dark', t('dark'), 'moon']])}</section>
-    <section class="set card"><h2>${t('socials')}</h2><p>${t('socialsS')}</p><div class="form">${url('lynk', 'Lynk.id')}${url('linkedin', 'LinkedIn')}${url('instagram', 'Instagram')}</div></section>
+    <section class="set card"><h2>${t('socials')}</h2><p>${t('socialsS')}</p><div class="form">${url('lynk', 'Lynk.id')}${url('linkedin', 'LinkedIn')}${url('instagram', 'Instagram')}${url('github', 'GitHub')}</div></section>
     <section class="set card"><h2>${t('data')}</h2><p>${t('dataS')}</p><div class="stack"><button class="btn btn-main" type="button" data-act="export">${ico('down')}${t('exp')}</button><button class="btn btn-soft" type="button" data-act="import">${ico('up')}${t('imp')}</button><button class="btn btn-line btn-warn" type="button" data-act="reset">${ico('reset')}${t('reset')}</button></div></section>
     <section class="set card"><h2>${t('help')}</h2><p>${t('helpS')}</p><button class="btn btn-soft" type="button" data-act="tour">${ico('help')}${t('replay')}</button></section>
   </div></div>`;
@@ -1129,9 +1272,9 @@ function renderShell() {
   $$('[data-t-label]').forEach(e => e.setAttribute('aria-label', t(e.dataset.tLabel)));
   $('#brand').innerHTML = brandMark + 'Sunny Tracker';
   $('#searchBtn').innerHTML = ico('search');
-  $('#nav').innerHTML = [['dashboard', 'navDash'], ['products', 'navProducts'], ['plan', 'navPlan'], ['preview', 'navPreview'], ['vault', 'navVault'], ['settings', 'navSettings']].map(([r, l]) => `<a href="#/${r}" data-r="${r}">${t(l)}</a>`).join('');
+  $('#nav').innerHTML = [['dashboard', 'navDash'], ['products', 'navProducts'], ['ideas', 'navIdeas'], ['plan', 'navPlan'], ['preview', 'navPreview'], ['vault', 'navVault'], ['settings', 'navSettings']].map(([r, l]) => `<a href="#/${r}" data-r="${r}">${t(l)}</a>`).join('');
   const mi = (tag, attr, i, l, c) => `<${tag} ${attr}><span style="--c:var(--${c})">${ico(i)}</span>${t(l)}</${tag}>`;
-  $('#fabMenu').innerHTML = mi('a', 'href="#/dashboard" data-r="dashboard"', 'home', 'navDash', 'blush') + mi('a', 'href="#/products" data-r="products"', 'folder', 'fabProducts', 'peach') + mi('button', 'type="button" data-act="add"', 'plus', 'fabAdd', 'mauve') + mi('a', 'href="#/plan" data-r="plan"', 'plan', 'fabPlan', 'peach') + mi('a', 'href="#/preview" data-r="preview"', 'grid', 'fabPreview', 'mauve') + mi('a', 'href="#/vault" data-r="vault"', 'link', 'fabVault', 'butter') + mi('a', 'href="#/settings" data-r="settings"', 'gear', 'fabSettings', 'blush') + mi('button', 'type="button" data-act="tour"', 'help', 'fabTour', 'peach');
+  $('#fabMenu').innerHTML = mi('a', 'href="#/dashboard" data-r="dashboard"', 'home', 'navDash', 'blush') + mi('a', 'href="#/products" data-r="products"', 'folder', 'fabProducts', 'peach') + mi('button', 'type="button" data-act="add"', 'plus', 'fabAdd', 'mauve') + mi('a', 'href="#/ideas" data-r="ideas"', 'bulb', 'ideasT', 'butter') + mi('a', 'href="#/plan" data-r="plan"', 'plan', 'fabPlan', 'peach') + mi('a', 'href="#/preview" data-r="preview"', 'grid', 'fabPreview', 'mauve') + mi('a', 'href="#/vault" data-r="vault"', 'link', 'fabVault', 'butter') + mi('a', 'href="#/settings" data-r="settings"', 'gear', 'fabSettings', 'blush') + mi('button', 'type="button" data-act="tour"', 'help', 'fabTour', 'peach');
   $('#fab').innerHTML = ico('plus');
   $('#fab').setAttribute('aria-label', t('openMenu'));
   renderIdentity();
@@ -1139,13 +1282,13 @@ function renderShell() {
 function renderIdentity() {
   $('#meAvatar').innerHTML = avatarHTML();
   const l = S.settings.links, a = (u, i, n) => u ? `<a class="icon-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${n}">${ico(i)}</a>` : '';
-  $('#foot').innerHTML = `<p>Sunny Tracker · <b>by.sunny</b> · ${new Date().getFullYear()}</p>${a(l.linkedin, 'linkedin', 'LinkedIn')}${a(l.instagram, 'feed', 'Instagram')}`;
+  $('#foot').innerHTML = `<p>Sunny Tracker · <b>by.sunny</b> · ${new Date().getFullYear()}</p>${a(l.linkedin, 'linkedin', 'LinkedIn')}${a(l.instagram, 'feed', 'Instagram')}${a(l.github, 'github', 'GitHub')}`;
 }
 const route = () => { const [r, id, tab] = location.hash.replace(/^#\/?/, '').split('/'); return { r, id, tab }; };
 let lastRoute = '';
 function render(keep) {
   let { r, id, tab } = route();
-  const views = { dashboard: viewDashboard, products: viewProducts, checklist: viewChecklist, plan: () => viewPlan(id), preview: () => viewPreview(id), vault: viewVault, settings: viewSettings, product: () => viewProduct(id, tab) };
+  const views = { dashboard: viewDashboard, products: viewProducts, ideas: viewIdeas, checklist: viewChecklist, plan: () => viewPlan(id), preview: () => viewPreview(id), vault: viewVault, settings: viewSettings, product: () => viewProduct(id, tab) };
   if (!views[r] || (r === 'product' && !product(id))) { r = r === 'product' ? 'products' : 'dashboard'; history.replaceState(null, '', '#/' + r); }
   const sig = r + (r === 'product' ? id : ''), same = keep || sig === lastRoute, y = scrollY;
   const anim = same ? '' : 'view';
@@ -1153,7 +1296,7 @@ function render(keep) {
   $('#main').dataset.view = r;
   const navR = r === 'product' ? 'products' : r === 'checklist' ? 'dashboard' : r;
   $$('[data-r]').forEach(e => e.dataset.r === navR ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
-  const title = { dashboard: '', products: t('productsT'), checklist: t('checklistT'), plan: t('planPage'), preview: t('preT'), vault: t('vaultT'), settings: t('settingsT'), product: r === 'product' ? product(id).title : '' }[r];
+  const title = { dashboard: '', products: t('productsT'), ideas: t('ideasT'), checklist: t('checklistT'), plan: t('planPage'), preview: t('preT'), vault: t('vaultT'), settings: t('settingsT'), product: r === 'product' ? product(id).title : '' }[r];
   document.title = (title ? title + ' · ' : '') + 'Sunny Tracker · by.sunny';
   scrollTo(0, same ? y : 0);
   if (!same && lastRoute) $('#main').focus({ preventScroll: true });
@@ -1199,32 +1342,37 @@ function confirmBox(title, text, okLabel, onOk) {
   $('#ok').onclick = () => { modal.close(); onOk(); };
   modal.showModal();
 }
-function productForm(p) {
+function productForm(p, idea) {
   closeFab();
   modal.dataset.form = '1';
   modal.innerHTML = `<form novalidate><h2 id="modalTitle">${t(p ? 'mEditT' : 'mAddT')}</h2><p class="lead">${p ? esc(p.title) : t('mAddS')}</p><div class="form">
-    <div><label class="label" for="m-title">${t('fTitle')}</label><input class="ctl" id="m-title" maxlength="120" value="${p ? esc(p.title) : ''}" placeholder="${t('fTitlePh')}" autocomplete="off" aria-describedby="e-title"><p class="err" id="e-title" role="alert"></p></div>
+    <div><label class="label" for="m-title">${t('fTitle')}</label><input class="ctl" id="m-title" maxlength="120" value="${p || idea ? esc((p || idea).title) : ''}" placeholder="${t('fTitlePh')}" autocomplete="off" aria-describedby="e-title"><p class="err" id="e-title" role="alert"></p></div>
     <fieldset><legend class="label">${t('fFormats')}</legend><div class="fmt">${TRACKS.map(k => `<label><input type="checkbox" name="fmt" value="${k}" ${!p || p.tracks[k].active ? 'checked' : ''}>${ico(k)}${t(k)}</label>`).join('')}</div><p class="err" id="e-fmt" role="alert"></p></fieldset>
     <div><label class="label" for="m-lynk">${t('fLynk')}</label><input class="ctl" id="m-lynk" type="url" inputmode="url" maxlength="2000" value="${p ? esc(p.lynk) : ''}" placeholder="https://lynk.id/…" autocomplete="off" aria-describedby="e-lynk"><p class="err" id="e-lynk" role="alert"></p></div>
+    ${field('m-git', t('fGit'), `<input class="ctl" id="m-git" type="url" inputmode="url" maxlength="2000" value="${p ? esc(p.github) : ''}" placeholder="https://github.com/…" autocomplete="off" aria-describedby="e-m-git">`, 1)}
     ${p ? `${field('m-price', t('fPrice'), `<input class="ctl" id="m-price" maxlength="30" value="${esc(p.price)}" placeholder="${t('fPricePh')}" autocomplete="off">`)}${field('m-desc', t('fDesc'), `<textarea class="ctl" id="m-desc" rows="2" maxlength="140" placeholder="${t('fDescPh')}">${esc(p.desc)}</textarea>`)}${imgField(t('photoT'), t('photoHint'))}` : ''}</div>
     <div class="ends"><button class="btn btn-soft" type="button" data-act="modal-close">${t('cancel')}</button><button class="btn btn-main" type="submit">${t(p ? 'save' : 'addProduct')}</button></div></form>`;
   const pic = p && bindImg(p.photo);
   $('form', modal).onsubmit = e => {
     e.preventDefault();
-    const title = $('#m-title').value.trim(), rawL = $('#m-lynk').value.trim(), lynk = safeUrl(rawL), act = $$('[name=fmt]:checked', modal).map(x => x.value);
+    const title = $('#m-title').value.trim(), rawL = $('#m-lynk').value.trim(), lynk = safeUrl(rawL), rawG = $('#m-git').value.trim(), github = safeUrl(rawG), act = $$('[name=fmt]:checked', modal).map(x => x.value);
     $('#e-title').textContent = title ? '' : t('eTitle');
     $('#e-fmt').textContent = act.length ? '' : t('eFormat');
     $('#e-lynk').textContent = rawL && !lynk ? t('eUrl') : '';
+    $('#e-m-git').textContent = rawG && !github ? t('eGit') : '';
     if (!title) return $('#m-title').focus();
     if (!act.length) return $('[name=fmt]', modal).focus();
     if (rawL && !lynk) return $('#m-lynk').focus();
+    if (rawG && !github) return $('#m-git').focus();
     modal.close();
     if (p) {
       const more = { price: $('#m-price').value.trim(), desc: $('#m-desc').value.trim(), photo: pic.img };
-      undoable(() => { Object.assign(p, { title, lynk, ...more, updatedAt: Date.now() }); TRACKS.forEach(k => { p.tracks[k].active = act.includes(k); }); }, t('saved'));
+      undoable(() => { Object.assign(p, { title, lynk, github, ...more, updatedAt: Date.now() }); TRACKS.forEach(k => { p.tracks[k].active = act.includes(k); }); }, t('saved'));
     } else {
       const np = newProduct(title, lynk, act);
-      S.products.unshift(np); save(); ui.q = '';
+      np.github = github; ui.q = ''; ui.stage = 'all';
+      if (idea) { np.desc = idea.note.slice(0, 140); undoable(() => { S.products.unshift(np); S.ideas = S.ideas.filter(i => i.id !== idea.id); }, t('added', { n: title })); return product(np.id) && go('#/product/' + np.id); }
+      S.products.unshift(np); save();
       go('#/product/' + np.id); toast(t('added', { n: title }));
     }
   };
@@ -1438,7 +1586,7 @@ async function copy(u) {
 /* ═════════ 12. Events ═════════ */
 const ACT = {
   skip: (el, e) => { e.preventDefault(); $('#main').focus(); },
-  search: () => { ui.q = ''; go('#/products'); $('#q').focus(); },
+  search: () => { ui.q = ''; ui.stage = 'all'; go('#/products'); $('#q').focus(); },
   add: () => productForm(),
   edit: el => productForm(product(el.dataset.id)),
   delete: el => {
@@ -1446,6 +1594,20 @@ const ACT = {
     S.products.splice(i, 1); save(); go('#/products');
     toast(t('deleted', { n: p.title }), () => { S.products.splice(Math.min(i, S.products.length), 0, p); save(); render(true); toast(t('restored')); });
   },
+  stage: el => { const { id, v } = el.dataset; if (setStage(id, v)) renderKeepFocus(`[data-act=stage][data-v=${v}]`); },
+  'stage-filter': el => { ui.stage = el.dataset.v; renderKeepFocus(`[data-act=stage-filter][data-v="${ui.stage}"]`); },
+  'stage-go': el => { ui.stage = el.dataset.v; ui.q = ''; go('#/products'); },
+  'mission-next': () => { const m = mission(), n = DICT.id.missions.length; S.fun = { ...m, m: (m.m + 1 + Math.floor(Math.random() * (n - 1))) % n }; save(); $('#garden').innerHTML = gardenHTML(); $('[data-act=mission-next]').focus({ preventScroll: true }); },
+  'mission-done': () => {
+    const m = mission(); S.fun = { ...m, done: !m.done, stars: Math.max(0, m.stars + (m.done ? -1 : 1)) }; save();
+    $('#garden').innerHTML = gardenHTML(); $('[data-act=mission-done]').focus({ preventScroll: true });
+    if (S.fun.done) { petals(); toast(t('mYay')); }
+  },
+  'idea-spark': () => { $('#i-title').value = spark(); $('#e-i-title').textContent = ''; },
+  'idea-pin': el => { const i = idea(el.dataset.id); i.pin = !i.pin; save(); $('#ideaList').innerHTML = ideaList(); $(`[data-act=idea-pin][data-id="${i.id}"]`).focus({ preventScroll: true }); },
+  'idea-edit': el => ideaForm(idea(el.dataset.id)),
+  'idea-make': el => productForm(null, idea(el.dataset.id)),
+  'idea-del': el => { const i = idea(el.dataset.id); undoable(() => { S.ideas = S.ideas.filter(x => x !== i); }, t('deleted', { n: i.title })); },
   tab: el => { history.replaceState(null, '', `#/product/${el.dataset.id}/${el.dataset.k}`); renderKeepFocus('#tab-' + el.dataset.k); },
   entry: el => entryForm(find(el.dataset.key)),
   'new-content': el => entryForm(null, { date: el.dataset.v || (route().r === 'plan' ? ui.day : ''), channel: el.dataset.ch, productId: el.dataset.id || (route().r === 'plan' && ui.planP !== 'free' ? ui.planP : '') }),
@@ -1470,7 +1632,7 @@ const ACT = {
   'photo-remove': () => { S.settings.photo = ''; save(); renderIdentity(); renderKeepFocus('[data-act=photo]'); },
   export: exportJSON,
   import: () => $('#jsonFile').click(),
-  reset: () => confirmBox(t('resetT'), t('resetS'), t('resetGo'), () => undoable(() => { S.products = demoProducts(); S.contents = demoContents(); S.themes = {}; }, t('resetOk'))),
+  reset: () => confirmBox(t('resetT'), t('resetS'), t('resetGo'), () => undoable(() => { S.products = demoProducts(); S.contents = demoContents(); S.ideas = demoIdeas(); S.fun = freshFun(); S.themes = {}; }, t('resetOk'))),
   tour: startTour, 'tour-end': endTour,
   'tour-next': () => { if (step >= tourSteps().length - 1) endTour(); else { step++; showStep(); } },
   'tour-prev': () => { step--; showStep(); },
@@ -1518,9 +1680,11 @@ document.addEventListener('change', e => {
       const w = $('.when', row);
       w.textContent = it.date ? fmtDay(it.date) : t('c_' + chan(x));
       w.className = 'when' + (it.date && it.date < today() && !it.done ? ' late' : it.date === today() ? ' now' : '');
-      if ($('#bannerInfo')) $('#bannerInfo').innerHTML = bannerInner();
+      if ($('#bannerInfo')) { $('#bannerInfo').innerHTML = bannerInner(); $('#garden').innerHTML = gardenHTML(it.done); }
     }
-    if (it.done && !x.c && trackCount(p.tracks[k]) === N) toast(t('trackDone', { n: t(k) }));
+    if (it.done && !x.c && trackCount(p.tracks[k]) === N) { toast(t('trackDone', { n: t(k) })); petals(); }
+  } else if (d.stage) { // the list keeps its order and filter while you work through it
+    if (setStage(d.stage, el.value)) { el.classList.toggle('is-done', el.value === 'done'); $('#stageChips').innerHTML = stageChips(); } else el.value = product(d.stage).stage;
   } else if (el.id === 'planP') { ui.planP = el.value; renderKeepFocus('#planP');
   } else if (d.active) {
     const [id, k] = d.active.split('|'), p = product(id);
