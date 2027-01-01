@@ -67,6 +67,28 @@ Setiap produk punya 3 format, dan setiap format punya 7 langkah:
 - **Ulangi dan duplikat.** Konten bebas bisa diulang tiap minggu sampai akhir bulan.
 - **Mudah dibaca.** Ada warna untuk tiap format, tampilan Kalender atau Daftar, filter produk, dan tema bulanan.
 
+### Preview Instagram
+
+![Preview feed Instagram dengan grid 3 kolom](docs/screenshots/preview-feed.webp)
+
+Lihat tampilan profilmu sebelum konten diunggah. Isinya diambil dari semua konten Feed dan Reels yang punya tanggal di checklist dan Content Plan.
+
+- **Feed IG** menampilkan grid 3 kolom dengan rasio 3:4, berisi postingan dan Reels.
+- **Reels** menampilkan grid 3 kolom dengan rasio 9:16, khusus Reels.
+- Ketuk kotak untuk memasang gambar sampul atau mengganti tanggalnya. Tanpa gambar, sampul dibuat otomatis dari judul.
+- Di laptop, seret satu kotak ke kotak lain untuk menukar tanggalnya.
+- Pilih **Sudah tayang** untuk menyembunyikan konten yang masih berupa rencana.
+
+![Preview Reels dengan grid 3 kolom](docs/screenshots/preview-reels.webp)
+
+Preview ini hanya simulasi. Aplikasi tidak terhubung ke akun Instagram dan tidak mengunggah apa pun.
+
+### Katalog produk
+
+![Katalog produk dalam kartu yang seragam](docs/screenshots/katalog.webp)
+
+Semua produk tampil dalam kartu yang seragam: foto, deskripsi singkat, format yang sudah terbit, harga, dan tombol ke Lynk.id. Produk yang belum terbit diberi label **Segera**. Lengkapi isinya lewat tombol edit.
+
 ### Arsip Link
 
 ![Arsip Link dengan filter format dan channel](docs/screenshots/arsip-link.webp)
@@ -99,20 +121,26 @@ Di layar HP, semua fitur dibuka lewat **Flying Button** di kiri bawah.
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/hp-checklist.webp" width="250" alt="Checklist produk di HP"> | <img src="docs/screenshots/hp-tambah-konten.webp" width="250" alt="Form untuk menambah konten"> | <img src="docs/screenshots/hp-mini-tour.webp" width="250" alt="Langkah pertama mini-tour"> |
 
+| Feed IG | Reels | Katalog |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/hp-feed.webp" width="250" alt="Preview feed Instagram di HP"> | <img src="docs/screenshots/hp-reels.webp" width="250" alt="Preview Reels di HP"> | <img src="docs/screenshots/hp-katalog.webp" width="250" alt="Katalog produk di HP"> |
+
 ## Cara pakai
 
 1. Buka aplikasinya dan ikuti mini-tour singkat. Aplikasi sudah berisi produk contoh yang boleh kamu hapus.
 2. Tekan **Tambah Produk**, tulis judulnya, lalu pilih format yang akan diluncurkan.
 3. Isi tanggal post di checklist. Langkah itu otomatis muncul di **Content Plan**.
 4. Tambahkan ide lain lewat **Tambah Konten** di Content Plan.
-5. Setelah posting, centang langkahnya dan tempel link-nya.
-6. Cari lagi link lama kapan saja di **Arsip Link**.
+5. Cek susunan feed dan Reels di **Preview**, lalu pasang gambar sampulnya.
+6. Setelah posting, centang langkahnya dan tempel link-nya.
+7. Cari lagi link lama kapan saja di **Arsip Link**.
 
 Salah hapus atau salah pindah? Tekan **Urungkan** di pemberitahuan yang muncul.
 
 ## Data dan cadangan
 
 - Semua data tersimpan di browser yang kamu pakai (`localStorage`, key `sunny_tracker_v1`). Aplikasi ini tidak mengirim datamu ke server mana pun.
+- Gambar yang kamu pilih diperkecil dan disimpan di browser juga. Ruangnya terbatas (biasanya sekitar 5 MB), dan aplikasi akan memberi tahu kalau sudah penuh.
 - Data **tidak tersinkron** antara HP dan laptop.
 - Membersihkan data browser akan menghapus isi aplikasi. Ekspor cadangan secara berkala lewat **Pengaturan → Ekspor JSON**.
 - Untuk pindah perangkat, ekspor JSON di perangkat lama, lalu impor di perangkat baru. Impor akan **mengganti** semua data yang ada di perangkat itu.

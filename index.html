@@ -290,6 +290,31 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:34px;text-overf
 @media (min-width:768px) and (max-width:979.98px){.nav a{padding-inline:11px;font-size:13px}.brand{font-size:0;gap:0}.side{grid-template-columns:1fr 1fr}}
 @media (min-width:980px){.planwrap{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);align-items:start}.planwrap .strip{padding-inline:14px}.planwrap .side .task{padding-inline:14px}}
 
+/* ───────── Preview ───────── */
+.seg a{min-height:44px;padding:0 15px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px} .seg a[aria-current]{background:var(--btn);color:var(--on-btn)}
+.prewrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)} .prewrap .set .seg button{flex:1;justify-content:center}
+.phone{overflow:hidden}
+.igtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:center;padding:20px 18px 16px} .igtop .avatar{width:82px;height:82px;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--rose-soft)}
+.igtop dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;text-align:center} .igtop dl div{display:flex;flex-direction:column} .igtop dd{margin:0;font-weight:800;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums} .igtop dt{font-size:12.5px}
+.igbio{grid-column:1/-1;font-size:14px;overflow-wrap:anywhere} .igbio h2{font-size:16px;font-weight:800} .igbio p b{color:var(--ink)} .igbio a{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin-block:-6px -12px;color:var(--rose-text);font-weight:700} .igbio a .ico{width:15px;height:15px}
+.igtabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)} .igtabs a{display:grid;place-items:center;min-height:48px;color:var(--olive);border-bottom:2.5px solid transparent} .igtabs a[aria-current]{color:var(--ink);border-color:var(--ink)}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px} .cell{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:var(--blush-mist);container-type:inline-size} .ig.reels .cell{aspect-ratio:9/16}
+.cell:focus-visible{outline-offset:-4px;z-index:1} .cell img{width:100%;height:100%;object-fit:cover;display:block} .cell.drop{outline:4px solid var(--rose);outline-offset:-4px} .cell[draggable]{cursor:grab}
+.cell:hover>img,.cell:hover .auto{filter:brightness(.95)}
+.auto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;padding:10px 7cqw 28px;text-align:center;transition:filter .2s} .auto svg{width:46cqw} .auto b{font:italic 700 13cqw/1.14 var(--serif);font-variation-settings:"SOFT" 100;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere} .auto small{font-size:max(9.5px,6.400cqw);font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v0{background:#C96C7E;color:#fff}.v1{background:#FDEFD9;color:#5C1C2B}.v2{background:#F0B4BE;color:#5C1C2B}.v3{background:#FFF8F3;color:#5C1C2B}.v4{background:#6E2436;color:#FFF8F3}.v5{background:#FFE0A3;color:#5C1C2B} .v0 small{font-weight:800}
+.mark{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(74,24,37,.62);color:#fff} .mark .ico{width:16px;height:16px}
+.when-b{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:99px;background:#FFFDFB;color:#5C1C2B;font:700 11px/1.5 var(--sans);box-shadow:0 1px 4px rgba(74,24,37,.25)}
+.ghost{display:grid;place-items:center;color:var(--rose);background:var(--bg-2);box-shadow:inset 0 0 0 1.5px var(--line)} .ghost:hover{background:var(--blush-soft)}
+.cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px} .item{display:flex;flex-direction:column;overflow:hidden} .pic{position:relative;aspect-ratio:1;background:#FBE6E8} .pic img{width:100%;height:100%;object-fit:cover;display:block} .pic .cover{border-radius:0;aspect-ratio:auto;height:100%}
+.pic .icon-btn{position:absolute;top:8px;right:8px;background:#FFFDFB;color:#5C1C2B;box-shadow:var(--shadow)} .pic .soon{position:absolute;left:10px;bottom:10px;background:#FFFDFB;color:#5C1C2B}
+.info{display:flex;flex-direction:column;gap:8px;padding:13px 13px 14px;flex:1} .info h3{font-size:15.5px;line-height:1.3;overflow-wrap:anywhere} .info p{font-size:13px;line-height:1.45;overflow-wrap:anywhere} .info .pills{gap:4px} .info .pill{font-size:11px;padding:3px 8px}
+.buy{display:grid;gap:8px;margin-top:auto;padding-top:4px} .buy b{font-size:17px;color:var(--ink);overflow-wrap:anywhere} .buy .btn{width:100%;padding-inline:10px;font-size:13px;min-height:44px}
+.imgf{display:flex;gap:13px;align-items:center} .thumb{width:66px;height:88px;border-radius:14px;overflow:hidden;background:var(--blush-soft);color:var(--rose-text);display:grid;place-items:center;flex:none} .thumb img{width:100%;height:100%;object-fit:cover} .imgf .stack{align-items:center;gap:4px} .icon-btn[hidden]{display:none}
+@media (max-width:599.98px){.page-head .seg{width:100%} .page-head .seg a{flex:1;padding-inline:6px}}
+@media (min-width:768px){.cat{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px} .info{padding:16px} .info h3{font-size:17px} .info p{font-size:14px}}
+@media (min-width:980px){.prewrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:22px} .igtop{padding:26px 28px 20px;gap:14px 30px} .igtop .avatar{width:104px;height:104px;grid-row:span 2} .igbio{grid-column:2} .cat{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* ───────── Settings ───────── */
 .sets{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
 .sets .col{display:grid;gap:18px}
@@ -359,7 +384,7 @@ dialog{color:var(--body);border:0;padding:0}
   .wrap{padding-inline:28px}
   .top .wrap{height:80px}
   .nav{display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-inline:auto;box-shadow:var(--shadow)}
-  .nav a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink);transition:background-color .2s} .nav a:hover{background:var(--blush-soft)} .nav a[aria-current]{background:var(--btn);color:var(--on-btn)}
+  .nav a{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink);transition:background-color .2s} .nav a:hover{background:var(--blush-soft)} .nav a[aria-current]{background:var(--btn);color:var(--on-btn)}
   .top-end{margin-left:0}
   .fab,.fab-menu,.fab-scrim{display:none}
   .toasts{bottom:28px} .foot{padding-bottom:28px}
@@ -416,6 +441,7 @@ dialog{color:var(--body);border:0;padding:0}
 <dialog class="modal" id="modal" aria-labelledby="modalTitle"></dialog>
 <dialog class="tour" id="tour" aria-labelledby="tourTitle"><div class="hole"></div><div class="tcard"></div></dialog>
 <input type="file" id="photoFile" accept="image/*" hidden>
+<input type="file" id="coverFile" accept="image/*" hidden>
 <input type="file" id="jsonFile" accept="application/json,.json" hidden>
 
 <script>
@@ -469,7 +495,7 @@ const DICT = {
     help: 'Bantuan', helpS: 'Ulangi perkenalan singkat Sunny Tracker.', replay: 'Putar Ulang Mini-Tour',
     impT: 'Impor cadangan?', impS: 'File ini berisi {n} produk. Semua data saat ini akan diganti.', impGo: 'Ganti Data', impOk: 'Cadangan diimpor: {n} produk', impJson: 'File ini bukan JSON yang valid.', impShape: 'File ini bukan cadangan Sunny Tracker.',
     resetT: 'Reset ke data demo?', resetS: 'Semua produk dan content plan akan diganti dengan data contoh. Profil dan pengaturan tidak berubah.', resetGo: 'Reset Data', resetOk: 'Data demo dipulihkan',
-    cancel: 'Batal', save: 'Simpan', undo: 'Urungkan', deleted: '“{n}” dihapus', restored: 'Data dikembalikan', added: '“{n}” ditambahkan', saved: 'Perubahan disimpan', trackDone: '{n} selesai 7/7. Keren!', saveFail: 'Penyimpanan browser penuh. Ekspor data, lalu hapus foto profil.',
+    cancel: 'Batal', save: 'Simpan', undo: 'Urungkan', deleted: '“{n}” dihapus', restored: 'Data dikembalikan', added: '“{n}” ditambahkan', saved: 'Perubahan disimpan', trackDone: '{n} selesai 7/7. Keren!', saveFail: 'Penyimpanan browser penuh, jadi perubahan terakhir tidak tersimpan. Ekspor data, lalu hapus beberapa gambar.',
     mAddT: 'Produk baru', mAddS: 'Beri judul dan pilih format yang akan diluncurkan.', mEditT: 'Edit produk', fTitle: 'Judul produk', fTitlePh: 'mis. Day-Shine Planner', fLynk: 'Link Lynk.id (opsional)', fFormats: 'Format', eTitle: 'Isi judul produk dulu.', eFormat: 'Pilih minimal satu format.', eUrl: 'Link belum valid. Contoh: https://lynk.id/by.sunny',
     tour1T: 'Selamat datang di Sunny Tracker!', tour1: 'Aku teman barumu dari by.sunny. Aku akan menemanimu meluncurkan produk digital, selangkah demi selangkah.',
     tour2T: 'Tambah judul produk', tour2: 'Tekan Tambah Produk, tulis judulnya, lalu lacak versi Web App, Notion, dan PDF. Format yang tidak dipakai bisa dilewati.',
@@ -483,6 +509,11 @@ const DICT = {
     cNewT: 'Konten baru', cEditT: 'Edit konten', srcQ: 'Mau menjadwalkan apa?', srcFree: 'Konten bebas', srcTask: 'Dari checklist', fCTitle: 'Judul konten', fCTitlePh: 'mis. 3 tips journaling', fCh: 'Channel', fLinkP: 'Tautkan ke produk', noProduct: 'Tanpa produk', fTask: 'Tugas checklist', fRepeat: 'Ulangi tiap minggu sampai akhir bulan', eCTitle: 'Isi judul konten dulu.', eTask: 'Pilih satu tugas.', eDate: 'Pilih tanggalnya dulu.', noTasks: 'Semua tugas checklist sudah selesai.', isDone: 'Sudah tayang', dup: 'Duplikat', unsched: 'Lepas jadwal', openCheck: 'Buka checklist', contentAdded: 'Konten ditambahkan', contentsAdded: '{n} konten ditambahkan', dateHint: 'Kosongkan untuk menyimpannya sebagai ide.',
     week: 'Minggu Ini', openPlan: 'Content Plan', prodContent: 'Konten terkait', prodContentS: 'Konten bebas yang ditautkan ke produk ini.', prodNone: 'Belum ada konten yang ditautkan.', inPlan: 'Lihat di Content Plan', c_other: 'Lainnya',
     tourPT: 'Content Plan sebulan', tourP: 'Tugas bertanggal dari checklist otomatis muncul di kalender. Pindahkan atau centang di sini, checklist ikut berubah.',
+    navPreview: 'Preview', fabPreview: 'Preview IG & Katalog', preT: 'Preview', preS: 'Lihat hasil akhirnya sebelum diunggah, langsung dari Content Plan dan produkmu.', preTabs: 'Pilih preview', pFeed: 'Feed IG', pReels: 'Reels', pCatalog: 'Katalog',
+    igPosted: 'tayang', igPlanned: 'terjadwal', igIdeas: 'ide', igAll: 'Dengan rencana', igDone: 'Sudah tayang', igMode: 'Isi grid', igAdd: 'Tambah konten {n}', igNext: 'Berikutnya di IG', igNone: 'Tidak ada konten IG yang menunggu.', igHow: 'Ketuk kotak untuk mengganti gambar atau tanggal. Di laptop, seret satu kotak ke kotak lain untuk menukar tanggalnya.', igHowT: 'Atur tampilan grid', igCell: '{n}, {d}', swapped: 'Tanggal ditukar', swapDone: 'Konten yang sudah tayang tidak bisa ditukar.',
+    fCover: 'Gambar sampul (opsional)', coverHint: 'Tampil di preview IG. Tanpa gambar, sampul dibuat otomatis dari judul.', photoHint: 'Tampil di katalog. Tanpa gambar, dipakai ilustrasi produk.', pickImg: 'Pilih Gambar', changeImg: 'Ganti Gambar', dropImg: 'Hapus gambar',
+    photoT: 'Foto produk (opsional)',
+    fPrice: 'Harga (opsional)', fPricePh: 'mis. Rp49.000', fDesc: 'Deskripsi singkat (opsional)', fDescPh: 'mis. Planner harian yang tenang dan rapi', catT: 'Katalog produk', catS: 'Lengkapi foto, harga, dan deskripsi lewat tombol edit.', soon: 'Segera', buy: 'Lihat di Lynk.id', addLink: 'Tambah link', editP: 'Edit {n}',
     next: 'Lanjut', prev: 'Kembali', skip: 'Lewati', finish: 'Mulai!', step: 'Langkah {x} dari {y}'
   },
   en: {
@@ -519,7 +550,7 @@ const DICT = {
     help: 'Help', helpS: 'Replay the short introduction to Sunny Tracker.', replay: 'Replay Mini-Tour',
     impT: 'Import this backup?', impS: 'This file contains {n} products. All current data will be replaced.', impGo: 'Replace Data', impOk: 'Backup imported: {n} products', impJson: 'This file isn’t valid JSON.', impShape: 'This file isn’t a Sunny Tracker backup.',
     resetT: 'Reset to demo data?', resetS: 'All products and your content plan will be replaced with sample data. Your profile and settings stay the same.', resetGo: 'Reset Data', resetOk: 'Demo data restored',
-    cancel: 'Cancel', save: 'Save', undo: 'Undo', deleted: '“{n}” deleted', restored: 'Your data is back', added: '“{n}” added', saved: 'Changes saved', trackDone: '{n} is done, 7/7. Lovely!', saveFail: 'Browser storage is full. Export your data, then remove the profile photo.',
+    cancel: 'Cancel', save: 'Save', undo: 'Undo', deleted: '“{n}” deleted', restored: 'Your data is back', added: '“{n}” added', saved: 'Changes saved', trackDone: '{n} is done, 7/7. Lovely!', saveFail: 'Browser storage is full, so the last change wasn’t saved. Export your data, then remove some images.',
     mAddT: 'New product', mAddS: 'Give it a title and choose the formats you’re launching.', mEditT: 'Edit product', fTitle: 'Product title', fTitlePh: 'e.g. Day-Shine Planner', fLynk: 'Lynk.id link (optional)', fFormats: 'Formats', eTitle: 'Add a product title first.', eFormat: 'Choose at least one format.', eUrl: 'This link isn’t valid. Example: https://lynk.id/by.sunny',
     tour1T: 'Welcome to Sunny Tracker!', tour1: 'I’m your new friend from by.sunny. I’ll keep you company as you launch your digital products, one step at a time.',
     tour2T: 'Add a product title', tour2: 'Tap Add Product, write its title, then track the Web App, Notion, and PDF versions. Skip any format you don’t need.',
@@ -533,6 +564,11 @@ const DICT = {
     cNewT: 'New content', cEditT: 'Edit content', srcQ: 'What are you scheduling?', srcFree: 'Free content', srcTask: 'From a checklist', fCTitle: 'Content title', fCTitlePh: 'e.g. 3 journaling tips', fCh: 'Channel', fLinkP: 'Link to a product', noProduct: 'No product', fTask: 'Checklist task', fRepeat: 'Repeat weekly until the end of the month', eCTitle: 'Add a content title first.', eTask: 'Choose a task.', eDate: 'Choose a date first.', noTasks: 'Every checklist task is done.', isDone: 'Already posted', dup: 'Duplicate', unsched: 'Remove date', openCheck: 'Open checklist', contentAdded: 'Content added', contentsAdded: '{n} items added', dateHint: 'Leave empty to keep it as an idea.',
     week: 'This Week', openPlan: 'Content Plan', prodContent: 'Related content', prodContentS: 'Free content linked to this product.', prodNone: 'No linked content yet.', inPlan: 'See in Content Plan', c_other: 'Other',
     tourPT: 'Your month of content', tourP: 'Dated checklist tasks appear on the calendar automatically. Move or check them here and the checklist follows.',
+    navPreview: 'Preview', fabPreview: 'IG Preview & Catalog', preT: 'Preview', preS: 'See the finished look before you upload, straight from your content plan and products.', preTabs: 'Choose a preview', pFeed: 'IG Feed', pReels: 'Reels', pCatalog: 'Catalog',
+    igPosted: 'posted', igPlanned: 'scheduled', igIdeas: 'ideas', igAll: 'With planned', igDone: 'Posted only', igMode: 'Grid contents', igAdd: 'Add {n} content', igNext: 'Next on IG', igNone: 'No IG content is waiting.', igHow: 'Tap a tile to change its image or date. On a laptop, drag one tile onto another to swap their dates.', igHowT: 'Arrange your grid', igCell: '{n}, {d}', swapped: 'Dates swapped', swapDone: 'Content that is already posted can’t be swapped.',
+    fCover: 'Cover image (optional)', coverHint: 'Shown in the IG preview. Without one, a cover is made from the title.', photoHint: 'Shown in the catalog. Without one, the product illustration is used.', pickImg: 'Choose Image', changeImg: 'Change Image', dropImg: 'Remove image',
+    photoT: 'Product photo (optional)',
+    fPrice: 'Price (optional)', fPricePh: 'e.g. Rp49.000', fDesc: 'Short description (optional)', fDescPh: 'e.g. A calm and tidy daily planner', catT: 'Product catalog', catS: 'Add photos, prices, and descriptions with the edit button.', soon: 'Coming soon', buy: 'View on Lynk.id', addLink: 'Add link', editP: 'Edit {n}',
     next: 'Next', prev: 'Back', skip: 'Skip', finish: 'Let’s go!', step: 'Step {x} of {y}'
   }
 };
@@ -599,6 +635,8 @@ const ICON = {
   home: '<path class="f" d="M4 11.500 12 4l8 7.500V18a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 18Z"/><path d="M9.500 20.500V15a2.500 2.500 0 0 1 5 0v5.500"/>',
   other: '<path class="f" d="M5 5.500h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7L7.500 21v-3.500H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M8 11.500h.1M12 11.500h.1M16 11.500h.1"/>',
   plan: '<rect class="f" x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M8 3v4M16 3v4M3.500 10h17M8 13.500h.1M12 13.500h.1M16 13.500h.1M8 17h.1M12 17h.1"/>',
+  grid: '<rect class="f" x="3.500" y="3.500" width="17" height="17" rx="3.500"/><path d="M9.200 3.500v17M14.800 3.500v17M3.500 9.200h17M3.500 14.800h17"/>',
+  tag: '<path class="f" d="M4 5.500A1.500 1.500 0 0 1 5.500 4h6l8.300 8.300a1.800 1.800 0 0 1 0 2.600l-4.900 4.900a1.800 1.800 0 0 1-2.600 0L4 11.500Z"/><circle cx="8.500" cy="8.500" r="1.200"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.1M4.500 12h.1M4.500 18h.1"/>',
   ready: '<path class="f" d="M12 3c3.500 2 5 5 5 8.500L15 16H9l-2-4.500C7 8 8.500 5 12 3Z"/><circle cx="12" cy="9.500" r="1.600"/><path d="M7.300 12 4.500 15.500 5 18.500l3.500-2.500M16.700 12l2.800 3.500-.5 3-3.500-2.500M12 18.500V21"/>',
   lynk: '<path class="f" d="M5 10h14l-1 8.500a2.500 2.500 0 0 1-2.500 2h-7A2.500 2.500 0 0 1 6 18.500Z"/><path d="M8.500 12.500V8a3.500 3.500 0 0 1 7 0v4.500"/>',
@@ -692,16 +730,22 @@ function cover(p) {
 }
 
 /* ═════════ 5. State ═════════ */
-const blankItem = () => ({ done: false, url: '', date: '', note: '', doneOn: '', auto: false });
+const blankItem = () => ({ done: false, url: '', date: '', note: '', doneOn: '', auto: false, img: '' });
 const newProduct = (title, lynk, active) => ({
-  id: uid(), title, lynk, openOnly: false, updatedAt: Date.now(),
+  id: uid(), title, lynk, photo: '', price: '', desc: '', openOnly: false, updatedAt: Date.now(),
   tracks: Object.fromEntries(TRACKS.map(k => [k, { active: active.includes(k), items: CHANNELS.map(blankItem) }]))
 });
 const demoWord = (a, b) => S && S.settings.lang === 'en' ? b : a;
-const newContent = o => ({ id: 'c' + uid(), title: '', channel: 'feed', productId: '', done: false, url: '', date: '', note: '', doneOn: '', auto: false, ...o });
+const newContent = o => ({ id: 'c' + uid(), title: '', channel: 'feed', productId: '', done: false, url: '', date: '', note: '', doneOn: '', auto: false, img: '', ...o });
 function demoContents() {
-  const n = demoWord;
+  const n = demoWord, past = (title, channel, off, productId = '') => newContent({ title, channel, productId, date: dayOff(off), done: true, doneOn: dayOff(off) });
   return [
+    past(n('Halo, kenalan yuk!', 'Hello, let’s meet!'), 'feed', -12),
+    past(n('5 kebiasaan pagi', '5 morning habits'), 'reels', -10),
+    past(n('Isi planner baruku', 'Inside my new planner'), 'reels', -6, 'demo-dayshine'),
+    past(n('Kutipan hari Senin', 'Monday quote'), 'feed', -4),
+    newContent({ title: n('Tur rak jurnal', 'Journal shelf tour'), channel: 'reels', productId: 'demo-elora', date: dayOff(6) }),
+    newContent({ title: n('Cara atur uang saku', 'How I plan my allowance'), channel: 'feed', productId: 'demo-suncash', date: dayOff(9) }),
     newContent({ title: n('3 tips journaling 5 menit', '3 tips for 5-minute journaling'), channel: 'feed', productId: 'demo-elora', date: dayOff(1) }),
     newContent({ title: n('Di balik layar: meja kerjaku', 'Behind the scenes: my desk'), channel: 'reels', date: dayOff(4) }),
     newContent({ title: n('Tanya jawab soal planner', 'Planner Q&A'), channel: 'threads', productId: 'demo-dayshine', date: dayOff(8) }),
@@ -714,12 +758,11 @@ function demoProducts() {
     Object.assign(p, { id, cover: cv, updatedAt: Date.now() - ago * 3600e3 });
     for (const k in data) data[k].forEach(([i, done, off, url = '', note = '']) => {
       const date = off === null ? '' : dayOff(off);
-      p.tracks[k].items[i] = { done, url, date, note, doneOn: done ? date : '', auto: false };
+      Object.assign(p.tracks[k].items[i], { done, url, date, note, doneOn: done ? date : '' });
     });
     return p;
   };
-  const n = demoWord;
-  return [
+  const n = demoWord, list = [
     make('demo-dayshine', 0, 'Day-Shine Planner', DEFAULT_LINKS.lynk, TRACKS, 2, {
       web: [[0, true, -9, 'https://dayshine-planner.netlify.app/'], [1, true, -8, DEFAULT_LINKS.lynk], [2, true, -5, '', n('Demo 60 detik, fokus ke fitur kalender', '60-second demo, focus on the calendar')], [3, true, -3], [4, false, 0, '', n('Pakai audio yang lembut', 'Use a soft audio track')], [5, false, 2]],
       notion: [[0, true, -4], [1, false, 1, '', n('Siapkan 3 mockup', 'Prepare 3 mockups')]],
@@ -733,6 +776,8 @@ function demoProducts() {
       web: [[0, true, -2], [1, false, 6]], pdf: [[0, false, null, '', n('Lembar anggaran bulanan', 'Monthly budget sheet')]]
     })
   ];
+  [n('Planner harian untuk kalender, kebiasaan, dan jurnal.', 'A daily planner for your calendar, habits, and journal.'), n('Rak pribadi untuk film, buku, dan musik.', 'A personal shelf for films, books, and music.'), n('Catatan keuangan sederhana.', 'A simple money tracker.')].forEach((d, i) => { list[i].desc = d; });
+  return list;
 }
 let S = null;
 const freshState = () => ({
@@ -746,6 +791,7 @@ function normalize(raw) {
   const obj = v => v && typeof v === 'object' && !Array.isArray(v);
   if (!obj(raw) || !Array.isArray(raw.products)) throw new Error('shape');
   const str = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+  const pic = v => typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
   const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && iso(parseDay(v)) === v ? v : '';
   const seen = new Set();
   const products = raw.products.map(p => {
@@ -753,14 +799,14 @@ function normalize(raw) {
     let id = /^[\w-]{1,40}$/.test(p.id) ? p.id : uid();
     if (seen.has(id)) id = uid();
     seen.add(id);
-    const out = { id, title: p.title.trim().slice(0, 120), lynk: safeUrl(str(p.lynk, 2000)), openOnly: p.openOnly === true, updatedAt: Number.isFinite(p.updatedAt) ? Math.min(Math.max(p.updatedAt, 0), Date.now()) : Date.now(), tracks: {} };
+    const out = { id, title: p.title.trim().slice(0, 120), lynk: safeUrl(str(p.lynk, 2000)), photo: pic(p.photo), price: str(p.price, 30), desc: str(p.desc, 140), openOnly: p.openOnly === true, updatedAt: Number.isFinite(p.updatedAt) ? Math.min(Math.max(p.updatedAt, 0), Date.now()) : Date.now(), tracks: {} };
     if ([0, 1, 2, 3].includes(p.cover)) out.cover = p.cover;
     TRACKS.forEach(k => {
       const tr = obj(p.tracks[k]) ? p.tracks[k] : { active: false };
       const items = Array.isArray(tr.items) ? tr.items : [];
       out.tracks[k] = { active: tr.active !== false, items: CHANNELS.map((_, i) => {
         const it = obj(items[i]) ? items[i] : {};
-        return { done: it.done === true, url: str(it.url, 2000), date: day(it.date), note: str(it.note, 500), doneOn: day(it.doneOn), auto: it.auto === true };
+        return { done: it.done === true, url: str(it.url, 2000), date: day(it.date), note: str(it.note, 500), doneOn: day(it.doneOn), auto: it.auto === true, img: pic(it.img) };
       }) };
     });
     return out;
@@ -769,7 +815,7 @@ function normalize(raw) {
     let id = /^[\w-]{1,40}$/.test(c.id) ? c.id : 'c' + uid();
     if (seen.has(id)) id = 'c' + uid();
     seen.add(id);
-    return { id, title: str(c.title, 120).trim(), channel: FREE_CHANNELS.includes(c.channel) ? c.channel : 'other', productId: /^[\w-]{1,40}$/.test(c.productId) ? c.productId : '', done: c.done === true, url: str(c.url, 2000), date: day(c.date), note: str(c.note, 500), doneOn: day(c.doneOn), auto: c.auto === true };
+    return { id, title: str(c.title, 120).trim(), channel: FREE_CHANNELS.includes(c.channel) ? c.channel : 'other', productId: /^[\w-]{1,40}$/.test(c.productId) ? c.productId : '', done: c.done === true, url: str(c.url, 2000), date: day(c.date), note: str(c.note, 500), doneOn: day(c.doneOn), auto: c.auto === true, img: pic(c.img) };
   });
   const themes = Object.fromEntries(Object.entries(obj(raw.themes) ? raw.themes : {}).filter(([k, v]) => /^\d{4}-\d{2}$/.test(k) && typeof v === 'string' && v).map(([k, v]) => [k, v.slice(0, 100)]));
   const s = obj(raw.settings) ? raw.settings : {}, l = obj(s.links) ? s.links : {};
@@ -779,7 +825,7 @@ function normalize(raw) {
     settings: {
       lang: s.lang === 'en' ? 'en' : 'id', theme: s.theme === 'dark' ? 'dark' : 'light',
       name: str(s.name, 40).trim() || 'Sunny', bio: str(s.bio, 160), avatar: AVATARS.includes(s.avatar) ? s.avatar : AVATARS[Math.max(0, OLD_AVATARS.indexOf(s.avatar))],
-      photo: typeof s.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s.photo) ? s.photo : '',
+      photo: pic(s.photo),
       links: { lynk: link('lynk'), linkedin: link('linkedin'), instagram: link('instagram') }
     }
   };
@@ -837,7 +883,7 @@ const emptyHTML = (h, p, btn = '') => `<div class="empty"><div class="art"><svg 
 const addBtn = () => `<button class="btn btn-main" type="button" data-act="add" id="addProduct">${ico('plus')}${t('addProduct')}</button>`;
 
 /* ═════════ 7. Views ═════════ */
-const ui = { q: '', fFormat: 'all', fChannel: 'all', showNone: false, showTray: false, day: '', month: '', planP: '', planV: 'cal' };
+const ui = { q: '', fFormat: 'all', fChannel: 'all', showNone: false, showTray: false, day: '', month: '', planP: '', planV: 'cal', igDone: false };
 
 function planItems() {
   const now = today(), all = entries(), open = all.filter(x => !x.it.done);
@@ -888,12 +934,13 @@ function viewDashboard() {
   </section></div>`;
 }
 
+const lynkOf = p => p.lynk || TRACKS.filter(k => p.tracks[k].active).map(k => safeUrl(p.tracks[k].items[1].url)).find(Boolean) || '';
 function productList() {
   const q = ui.q.trim().toLowerCase(), list = byRecent().filter(p => p.title.toLowerCase().includes(q));
   if (!S.products.length) return `<div class="card">${emptyHTML(t('noProductsT'), t('noProducts'))}</div>`;
   if (!list.length) return `<div class="card">${emptyHTML(t('noMatchT'), esc(t('noMatch', { q: ui.q.trim() })))}</div>`;
   return `<ul class="plist">${list.map(p => {
-    const g = progress([p]), lynk = p.lynk || TRACKS.filter(k => p.tracks[k].active).map(k => safeUrl(p.tracks[k].items[1].url)).find(Boolean);
+    const g = progress([p]), lynk = lynkOf(p);
     return `<li class="pcard card">${cover(p)}<div><h2><a href="#/product/${p.id}">${esc(p.title)}</a></h2>
       <div class="prog">${barHTML(g.p, t('progressOf', { n: p.title }))}<span>${g.p}%</span></div>${trackPills(p)}</div>
       <div class="pfoot"><span>${t('updated', { d: relDay(iso(new Date(p.updatedAt))) })}</span>${lynk ? `<a href="${esc(lynk)}" target="_blank" rel="noopener noreferrer">${ico('lynk')}${t('openLynk')}${ico('out')}</a>` : ''}</div></li>`;
@@ -990,6 +1037,46 @@ function viewPlan(id) {
     <section class="plan card tray" data-day="" aria-labelledby="trayT"><div class="strip"><h2 id="trayT">${t('tray')}</h2><span class="count">${tray.length}</span></div>${tray.length ? `<p class="hint">${t('trayS')}</p><ul>${(cutTray ? tray.slice(0, 6) : tray).map(e => `<li class="task" draggable="true" data-key="${key(e)}"><button class="tname" type="button" data-act="entry" data-key="${key(e)}"><span>${esc(label(e))}</span><small><i class="k k-${kind(e)}"></i>${e.c ? t('idea') + ' · ' : ''}${esc(under(e))}</small></button><button class="btn btn-soft sm" type="button" data-act="put" data-key="${key(e)}" aria-label="${esc(t('putOn', { n: label(e), d: shortDay(ui.day) }))}">${ico('plus')}${shortDay(ui.day)}</button></li>`).join('')}</ul>${cutTray ? `<button class="btn btn-soft all" type="button" data-act="show-tray">${t('showAll', { n: tray.length })}</button>` : ''}` : `<p class="note">${t('trayEmpty')}</p>`}</section></div></div>`;
 }
 
+/* ── Preview: Instagram grids and product catalog ── */
+const isIG = x => ['feed', 'reels'].includes(chan(x));
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+/* Without an uploaded image, a cover is drawn from the title. */
+function tile(x) {
+  if (x.it.img) return `<img src="${x.it.img}" alt="">`;
+  const v = hash(key(x)) % 6, petal = [A.cream, A.pink, A.cream, A.rose, A.pink, A.cream][v];
+  return `<span class="auto v${v}"><svg viewBox="0 -2 60 28" aria-hidden="true">${flower(30, 12, 11, petal, v % 2 ? 4 : 5)}${star4(10, 14, 4)}${star4(50, 9, 4)}</svg><b>${esc(x.c ? x.c.title : x.p.title)}</b><small>${esc(x.c ? (x.p ? x.p.title : 'by.sunny') : t(x.k))}</small></span>`;
+}
+function igGrid(tab) {
+  const list = entries().filter(x => x.it.date && (tab === 'reels' ? chan(x) === 'reels' : isIG(x)) && (!ui.igDone || x.it.done)).sort((a, b) => byDate(b, a));
+  const cells = list.map(x => `<li><button class="cell" type="button" data-act="entry" data-key="${key(x)}" ${x.it.done ? '' : 'draggable="true"'} data-swap="${key(x)}" aria-label="${esc(t('igCell', { n: label(x) + ' · ' + under(x), d: fmtDay(x.it.date) }))}">${tile(x)}${chan(x) === 'reels' ? `<i class="mark">${ico('reels')}</i>` : ''}${x.it.done ? '' : `<i class="when-b">${fmtDay(x.it.date)}</i>`}</button></li>`);
+  const ghosts = Math.max(9 - list.length, (3 - list.length % 3) % 3), ch = tab === 'reels' ? 'reels' : 'feed';
+  for (let i = 0; i < ghosts && !ui.igDone; i++) cells.push(`<li><button class="cell ghost" type="button" data-act="new-content" data-ch="${ch}" aria-label="${t('igAdd', { n: t('c_' + ch) })}">${ico('plus')}</button></li>`);
+  return cells.length ? `<ul class="ig ${tab}">${cells.join('')}</ul>` : `<p class="note">${t('monthEmpty')}</p>`;
+}
+function catalog() {
+  if (!S.products.length) return `<div class="card">${emptyHTML(t('noProductsT'), t('noProducts'), addBtn())}</div>`;
+  return `<div class="sec"><div><h2>${t('catT')}</h2><p class="hint0">${t('catS')}</p></div>${addBtn()}</div><ul class="cat">${S.products.map(p => {
+    const ready = TRACKS.filter(k => p.tracks[k].active && p.tracks[k].items[0].done), act = TRACKS.filter(k => p.tracks[k].active), u = lynkOf(p);
+    return `<li class="card item"><div class="pic">${p.photo ? `<img src="${p.photo}" alt="">` : cover(p)}${ready.length ? '' : `<span class="pill soon">${t('soon')}</span>`}<button class="icon-btn" type="button" data-act="edit" data-id="${p.id}" aria-label="${esc(t('editP', { n: p.title }))}">${ico('pen')}</button></div>
+      <div class="info"><h3><a href="#/product/${p.id}">${esc(p.title)}</a></h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}<div class="pills">${(ready.length ? ready : act).map(k => `<span class="pill">${t(k)}</span>`).join('')}</div>
+      <div class="buy">${p.price ? `<b>${esc(p.price)}</b>` : ''}${u ? `<a class="btn btn-main" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t('buy')}</a>` : `<button class="btn btn-soft" type="button" data-act="edit" data-id="${p.id}">${ico('plus')}${t('addLink')}</button>`}</div></div></li>`;
+  }).join('')}</ul>`;
+}
+function viewPreview(id) {
+  const tab = ['reels', 'catalog'].includes(id) ? id : 'feed', s = S.settings;
+  const head = `<div class="page-head"><div><h1>${t('preT')}</h1><p>${t('preS')}</p></div><nav class="seg" aria-label="${t('preTabs')}">${[['feed', 'pFeed', 'grid'], ['reels', 'pReels', 'reels'], ['catalog', 'pCatalog', 'tag']].map(([v, l, i]) => `<a href="#/preview/${v}" ${v === tab ? 'aria-current="page"' : ''}>${ico(i)}${t(l)}</a>`).join('')}</nav></div>`;
+  if (tab === 'catalog') return head + catalog();
+  const all = entries().filter(isIG), done = all.filter(x => x.it.done).length, dated = all.filter(x => !x.it.done && x.it.date).sort(byDate), ideas = all.filter(x => !x.it.done && !x.it.date).sort((a, b) => !!b.c - !!a.c);
+  const handle = safeUrl(s.links.instagram) ? new URL(s.links.instagram).pathname.split('/').filter(Boolean)[0] || 'by.sunny' : 'by.sunny';
+  const next = [...dated, ...ideas].slice(0, 6);
+  return head + `<div class="prewrap"><section class="phone card" aria-label="${t(tab === 'reels' ? 'pReels' : 'pFeed')}">
+    <div class="igtop"><span class="avatar">${avatarHTML()}</span><dl>${[[done, 'igPosted'], [dated.length, 'igPlanned'], [ideas.length, 'igIdeas']].map(([n, l]) => `<div><dd>${n}</dd><dt>${t(l)}</dt></div>`).join('')}</dl><div class="igbio"><h2>${esc(handle)}</h2><p><b>${esc(s.name)}</b></p><p>${esc(s.bio || t('defBio'))}</p>${s.links.lynk ? `<a href="${esc(s.links.lynk)}" target="_blank" rel="noopener noreferrer">${ico('link')}${esc(shortUrl(s.links.lynk))}</a>` : ''}</div></div>
+    <div class="igtabs"><a href="#/preview/feed" ${tab === 'feed' ? 'aria-current="page"' : ''} aria-label="${t('pFeed')}">${ico('grid')}</a><a href="#/preview/reels" ${tab === 'reels' ? 'aria-current="page"' : ''} aria-label="${t('pReels')}">${ico('reels')}</a></div>
+    ${igGrid(tab)}</section>
+  <div class="side"><section class="set card"><h2>${t('igHowT')}</h2><p>${t('igHow')}</p><div class="seg" role="group" aria-label="${t('igMode')}">${[['', 'igAll'], ['1', 'igDone']].map(([v, l]) => `<button type="button" data-act="ig-mode" data-v="${v}" aria-pressed="${!!v === ui.igDone}">${t(l)}</button>`).join('')}</div></section>
+    <section class="plan card" aria-labelledby="nextT"><div class="strip">${ico('feed')}<h2 id="nextT">${t('igNext')}</h2><a class="more" href="#/plan">${t('openPlan')}${ico('right')}</a></div>${next.length ? `<ul>${next.map(taskRow).join('')}</ul>` : `<p class="note">${t('igNone')}</p>`}</section></div></div>`;
+}
+
 function vaultList() {
   const saved = entries(true).filter(x => x.it.url.trim() || x.it.date);
   const list = saved.filter(x => (ui.fFormat === 'all' || kind(x) === ui.fFormat) && (ui.fChannel === 'all' || chan(x) === ui.fChannel)).sort((a, b) => !!safeUrl(b.it.url) - !!safeUrl(a.it.url) || byDate(b, a)); // links first, newest first
@@ -1039,9 +1126,9 @@ function renderShell() {
   $$('[data-t-label]').forEach(e => e.setAttribute('aria-label', t(e.dataset.tLabel)));
   $('#brand').innerHTML = brandMark + 'Sunny Tracker';
   $('#searchBtn').innerHTML = ico('search');
-  $('#nav').innerHTML = [['dashboard', 'navDash'], ['products', 'navProducts'], ['plan', 'navPlan'], ['vault', 'navVault'], ['settings', 'navSettings']].map(([r, l]) => `<a href="#/${r}" data-r="${r}">${t(l)}</a>`).join('');
+  $('#nav').innerHTML = [['dashboard', 'navDash'], ['products', 'navProducts'], ['plan', 'navPlan'], ['preview', 'navPreview'], ['vault', 'navVault'], ['settings', 'navSettings']].map(([r, l]) => `<a href="#/${r}" data-r="${r}">${t(l)}</a>`).join('');
   const mi = (tag, attr, i, l, c) => `<${tag} ${attr}><span style="--c:var(--${c})">${ico(i)}</span>${t(l)}</${tag}>`;
-  $('#fabMenu').innerHTML = mi('a', 'href="#/dashboard" data-r="dashboard"', 'home', 'navDash', 'blush') + mi('a', 'href="#/products" data-r="products"', 'folder', 'fabProducts', 'peach') + mi('button', 'type="button" data-act="add"', 'plus', 'fabAdd', 'mauve') + mi('a', 'href="#/plan" data-r="plan"', 'plan', 'fabPlan', 'peach') + mi('a', 'href="#/vault" data-r="vault"', 'link', 'fabVault', 'butter') + mi('a', 'href="#/settings" data-r="settings"', 'gear', 'fabSettings', 'blush') + mi('button', 'type="button" data-act="tour"', 'help', 'fabTour', 'peach');
+  $('#fabMenu').innerHTML = mi('a', 'href="#/dashboard" data-r="dashboard"', 'home', 'navDash', 'blush') + mi('a', 'href="#/products" data-r="products"', 'folder', 'fabProducts', 'peach') + mi('button', 'type="button" data-act="add"', 'plus', 'fabAdd', 'mauve') + mi('a', 'href="#/plan" data-r="plan"', 'plan', 'fabPlan', 'peach') + mi('a', 'href="#/preview" data-r="preview"', 'grid', 'fabPreview', 'mauve') + mi('a', 'href="#/vault" data-r="vault"', 'link', 'fabVault', 'butter') + mi('a', 'href="#/settings" data-r="settings"', 'gear', 'fabSettings', 'blush') + mi('button', 'type="button" data-act="tour"', 'help', 'fabTour', 'peach');
   $('#fab').innerHTML = ico('plus');
   $('#fab').setAttribute('aria-label', t('openMenu'));
   renderIdentity();
@@ -1055,7 +1142,7 @@ const route = () => { const [r, id, tab] = location.hash.replace(/^#\/?/, '').sp
 let lastRoute = '';
 function render(keep) {
   let { r, id, tab } = route();
-  const views = { dashboard: viewDashboard, products: viewProducts, checklist: viewChecklist, plan: () => viewPlan(id), vault: viewVault, settings: viewSettings, product: () => viewProduct(id, tab) };
+  const views = { dashboard: viewDashboard, products: viewProducts, checklist: viewChecklist, plan: () => viewPlan(id), preview: () => viewPreview(id), vault: viewVault, settings: viewSettings, product: () => viewProduct(id, tab) };
   if (!views[r] || (r === 'product' && !product(id))) { r = r === 'product' ? 'products' : 'dashboard'; history.replaceState(null, '', '#/' + r); }
   const sig = r + (r === 'product' ? id : ''), same = keep || sig === lastRoute, y = scrollY;
   const anim = same ? '' : 'view';
@@ -1063,7 +1150,7 @@ function render(keep) {
   $('#main').dataset.view = r;
   const navR = r === 'product' ? 'products' : r === 'checklist' ? 'dashboard' : r;
   $$('[data-r]').forEach(e => e.dataset.r === navR ? e.setAttribute('aria-current', 'page') : e.removeAttribute('aria-current'));
-  const title = { dashboard: '', products: t('productsT'), checklist: t('checklistT'), plan: t('planPage'), vault: t('vaultT'), settings: t('settingsT'), product: r === 'product' ? product(id).title : '' }[r];
+  const title = { dashboard: '', products: t('productsT'), checklist: t('checklistT'), plan: t('planPage'), preview: t('preT'), vault: t('vaultT'), settings: t('settingsT'), product: r === 'product' ? product(id).title : '' }[r];
   document.title = (title ? title + ' · ' : '') + 'Sunny Tracker · by.sunny';
   scrollTo(0, same ? y : 0);
   if (!same && lastRoute) $('#main').focus({ preventScroll: true });
@@ -1097,7 +1184,8 @@ function toast(msg, undo) {
 function undoable(change, msg) {
   const before = JSON.stringify(S);
   change();
-  save(); renderShell(); render();
+  if (!save()) { S = normalize(JSON.parse(before)); save(); renderShell(); return render(); }
+  renderShell(); render();
   toast(msg, () => { const seen = S.hasSeenTour; S = normalize(JSON.parse(before)); S.hasSeenTour = seen; save(); renderShell(); render(); toast(t('restored')); });
 }
 const modal = $('#modal');
@@ -1114,8 +1202,10 @@ function productForm(p) {
   modal.innerHTML = `<form novalidate><h2 id="modalTitle">${t(p ? 'mEditT' : 'mAddT')}</h2><p class="lead">${p ? esc(p.title) : t('mAddS')}</p><div class="form">
     <div><label class="label" for="m-title">${t('fTitle')}</label><input class="ctl" id="m-title" maxlength="120" value="${p ? esc(p.title) : ''}" placeholder="${t('fTitlePh')}" autocomplete="off" aria-describedby="e-title"><p class="err" id="e-title" role="alert"></p></div>
     <fieldset><legend class="label">${t('fFormats')}</legend><div class="fmt">${TRACKS.map(k => `<label><input type="checkbox" name="fmt" value="${k}" ${!p || p.tracks[k].active ? 'checked' : ''}>${ico(k)}${t(k)}</label>`).join('')}</div><p class="err" id="e-fmt" role="alert"></p></fieldset>
-    <div><label class="label" for="m-lynk">${t('fLynk')}</label><input class="ctl" id="m-lynk" type="url" inputmode="url" maxlength="2000" value="${p ? esc(p.lynk) : ''}" placeholder="https://lynk.id/…" autocomplete="off" aria-describedby="e-lynk"><p class="err" id="e-lynk" role="alert"></p></div></div>
+    <div><label class="label" for="m-lynk">${t('fLynk')}</label><input class="ctl" id="m-lynk" type="url" inputmode="url" maxlength="2000" value="${p ? esc(p.lynk) : ''}" placeholder="https://lynk.id/…" autocomplete="off" aria-describedby="e-lynk"><p class="err" id="e-lynk" role="alert"></p></div>
+    ${p ? `${field('m-price', t('fPrice'), `<input class="ctl" id="m-price" maxlength="30" value="${esc(p.price)}" placeholder="${t('fPricePh')}" autocomplete="off">`)}${field('m-desc', t('fDesc'), `<textarea class="ctl" id="m-desc" rows="2" maxlength="140" placeholder="${t('fDescPh')}">${esc(p.desc)}</textarea>`)}${imgField(t('photoT'), t('photoHint'))}` : ''}</div>
     <div class="ends"><button class="btn btn-soft" type="button" data-act="modal-close">${t('cancel')}</button><button class="btn btn-main" type="submit">${t(p ? 'save' : 'addProduct')}</button></div></form>`;
+  const pic = p && bindImg(p.photo);
   $('form', modal).onsubmit = e => {
     e.preventDefault();
     const title = $('#m-title').value.trim(), rawL = $('#m-lynk').value.trim(), lynk = safeUrl(rawL), act = $$('[name=fmt]:checked', modal).map(x => x.value);
@@ -1127,9 +1217,8 @@ function productForm(p) {
     if (rawL && !lynk) return $('#m-lynk').focus();
     modal.close();
     if (p) {
-      Object.assign(p, { title, lynk, updatedAt: Date.now() });
-      TRACKS.forEach(k => { p.tracks[k].active = act.includes(k); });
-      save(); render(); toast(t('saved'));
+      const more = { price: $('#m-price').value.trim(), desc: $('#m-desc').value.trim(), photo: pic.img };
+      undoable(() => { Object.assign(p, { title, lynk, ...more, updatedAt: Date.now() }); TRACKS.forEach(k => { p.tracks[k].active = act.includes(k); }); }, t('saved'));
     } else {
       const np = newProduct(title, lynk, act);
       S.products.unshift(np); save(); ui.q = '';
@@ -1143,7 +1232,7 @@ const field = (id, l, input, err) => `<div><label class="label" for="${id}">${l}
 /* Add or edit anything on the calendar. Checklist entries write straight back to their product. */
 function entryForm(x, preset = {}) {
   closeFab();
-  const e = x ? x.it : newContent({ date: preset.date || '', productId: preset.productId || '' }), isTask = x && !x.c;
+  const e = x ? x.it : newContent({ date: preset.date || '', productId: preset.productId || '', channel: preset.channel || 'feed' }), isTask = x && !x.c;
   const tasks = allItems().filter(a => !a.it.done);
   modal.dataset.form = '1';
   modal.innerHTML = `<form novalidate><h2 id="modalTitle">${isTask ? esc(label(x)) : t(x ? 'cEditT' : 'cNewT')}</h2><p class="lead">${isTask ? `<a class="more" href="#/product/${x.p.id}/${x.k}">${esc(x.p.title)} · ${t('openCheck')}${ico('right')}</a>` : ''}</p><div class="form">
@@ -1153,8 +1242,9 @@ function entryForm(x, preset = {}) {
       <div class="pair">${field('f-ch', t('fCh'), `<select class="ctl" id="f-ch">${FREE_CHANNELS.map(c => `<option value="${c}" ${e.channel === c ? 'selected' : ''}>${t('c_' + c)}</option>`).join('')}</select>`)}${field('f-prod', t('fLinkP'), `<select class="ctl" id="f-prod"><option value="">${t('noProduct')}</option>${S.products.map(p => `<option value="${p.id}" ${e.productId === p.id ? 'selected' : ''}>${esc(p.title)}</option>`).join('')}</select>`)}</div></div>`}
     ${field('f-date', t('cDate'), `<input class="ctl" type="date" id="f-date" value="${e.date}">`, 1)}
     ${x ? `<label class="switch"><input type="checkbox" role="switch" id="f-done" ${e.done ? 'checked' : ''}>${t('isDone')}</label>` : `<div data-src="free"><p class="hint0">${t('dateHint')}</p><label class="switch"><input type="checkbox" role="switch" id="f-rep">${t('fRepeat')}</label></div>`}
-    <div data-src="free" class="form">${field('f-url', t('cLink'), `<input class="ctl" type="url" inputmode="url" id="f-url" maxlength="2000" value="${esc(e.url)}" placeholder="${t('linkPh')}" autocomplete="off">`, 1)}${field('f-note', t('cNote'), `<textarea class="ctl" id="f-note" rows="2" maxlength="500" placeholder="${t('notePh')}">${esc(e.note)}</textarea>`)}</div></div>
+    <div data-src="free" class="form">${field('f-url', t('cLink'), `<input class="ctl" type="url" inputmode="url" id="f-url" maxlength="2000" value="${esc(e.url)}" placeholder="${t('linkPh')}" autocomplete="off">`, 1)}${field('f-note', t('cNote'), `<textarea class="ctl" id="f-note" rows="2" maxlength="500" placeholder="${t('notePh')}">${esc(e.note)}</textarea>`)}${imgField(t('fCover'), t('coverHint'))}</div></div>
     <div class="ends">${x ? `<span class="left">${x.c ? `<button class="btn btn-line btn-warn" type="button" id="f-del">${ico('trash')}${t('del')}</button><button class="btn btn-line" type="button" id="f-dup">${ico('copy')}${t('dup')}</button>` : e.date ? `<button class="btn btn-line btn-warn" type="button" id="f-off">${t('unsched')}</button>` : ''}</span>` : ''}<button class="btn btn-soft" type="button" data-act="modal-close">${t('cancel')}</button><button class="btn btn-main" type="submit">${t('save')}</button></div></form>`;
+  const pic = bindImg(e.img);
   const src = () => $('[name=src]:checked', modal)?.value || 'free';
   $$('[name=src]', modal).forEach(b => { b.onchange = () => $$('[data-src]', modal).forEach(d => { d.hidden = d.dataset.src !== src(); }); });
   const click = (id, fn) => { const b = $(id, modal); if (b) b.onclick = () => { modal.close(); fn(); }; };
@@ -1175,15 +1265,16 @@ function entryForm(x, preset = {}) {
     if (!isTask && err('f-title', title ? '' : 'eCTitle')) return;
     if (err('f-date', rep && !date ? 'eDate' : '') || err('f-url', raw && !url ? 'eUrl' : '')) return;
     modal.close();
-    const data = { url, note: $('#f-note').value.trim(), date };
+    const data = { url, note: $('#f-note').value.trim(), date, img: pic.img };
     if (!isTask) Object.assign(data, { title, channel: $('#f-ch').value, productId: $('#f-prod').value });
     if (x) {
       const done = $('#f-done').checked;
-      if (date !== e.date) e.auto = false;
-      if (done !== e.done) { e.done = done; e.doneOn = done ? today() : ''; }
-      Object.assign(e, data);
-      if (x.p) x.p.updatedAt = Date.now();
-      save(); render(true); return toast(t('saved'));
+      return undoable(() => {
+        if (date !== e.date) e.auto = false;
+        if (done !== e.done) { e.done = done; e.doneOn = done ? today() : ''; }
+        Object.assign(e, data);
+        if (x.p) x.p.updatedAt = Date.now();
+      }, t('saved'));
     }
     const made = [newContent(data)];
     if (rep) for (const d = parseDay(date); ;) { d.setDate(d.getDate() + 7); if (iso(d).slice(0, 7) !== date.slice(0, 7)) break; made.push(newContent({ ...data, url: '', date: iso(d) })); }
@@ -1198,6 +1289,12 @@ function moveTo(k, date) {
   if (it.date === date) return;
   if (date) { ui.day = date; ui.month = date.slice(0, 7); }
   undoable(() => { it.date = date; it.auto = false; if (p) p.updatedAt = Date.now(); }, date ? t('moved', { d: relDay(date) }) : t('unscheduled'));
+}
+function swapDates(k, other) {
+  const a = find(k).it, b = find(other).it;
+  if (a === b) return;
+  if (b.done) return toast(t('swapDone'));
+  undoable(() => { [a.date, b.date] = [b.date, a.date]; a.auto = b.auto = false; }, t('swapped'));
 }
 const fab = $('#fab'), fabMenu = $('#fabMenu');
 const fabOpen = () => document.body.classList.contains('fab-open');
@@ -1299,6 +1396,34 @@ $('#photoFile').onchange = async e => {
     renderIdentity(); render(true); toast(t('photoOk'));
   } catch { toast(t('photoBad')); } finally { URL.revokeObjectURL(url); }
 };
+/* Image field for the forms: shrinks the file to at most 400×720 so many covers fit in browser storage. */
+const imgField = (l, hint) => `<div><span class="label">${l}</span><div class="imgf"><span class="thumb" id="f-thumb"></span><div><div class="stack"><button class="btn btn-soft sm" type="button" id="f-img"></button><button class="icon-btn" type="button" id="f-noimg" aria-label="${t('dropImg')}">${ico('trash')}</button></div><p class="hint0">${hint}</p></div></div><p class="err" id="e-img" role="alert"></p></div>`;
+function bindImg(start) {
+  const box = { img: start }, draw = () => {
+    $('#f-thumb').innerHTML = box.img ? `<img src="${box.img}" alt="">` : ico('camera');
+    $('#f-img').textContent = t(box.img ? 'changeImg' : 'pickImg'); $('#f-noimg').hidden = !box.img;
+  };
+  draw();
+  $('#f-noimg').onclick = () => { box.img = ''; draw(); $('#f-img').focus(); };
+  $('#f-img').onclick = () => {
+    const input = $('#coverFile');
+    input.onchange = async () => {
+      const f = input.files[0]; input.value = '';
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      try {
+        const im = new Image(); im.src = url; await im.decode();
+        const k = Math.min(1, Math.max(400 / im.naturalWidth, 400 / im.naturalHeight), 720 / im.naturalHeight), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+        const x = c.getContext('2d'); x.fillStyle = '#FFF8F3'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+        box.img = c.toDataURL('image/jpeg', .8); if ($('#f-thumb')) draw();
+      } catch { const e = $('#e-img'); if (e) e.textContent = t('photoBad'); else toast(t('photoBad')); } finally { URL.revokeObjectURL(url); }
+    };
+    const e = $('#e-img'); if (e) e.textContent = '';
+    input.click();
+  };
+  return box;
+}
 async function copy(u) {
   try { await navigator.clipboard.writeText(u); return toast(t('copied')); } catch { /* fall through for http:// or denied permission */ }
   const ta = document.createElement('textarea'); ta.value = u; ta.style.cssText = 'position:fixed;opacity:0';
@@ -1320,13 +1445,14 @@ const ACT = {
   },
   tab: el => { history.replaceState(null, '', `#/product/${el.dataset.id}/${el.dataset.k}`); renderKeepFocus('#tab-' + el.dataset.k); },
   entry: el => entryForm(find(el.dataset.key)),
-  'new-content': el => entryForm(null, { date: el.dataset.v || (route().r === 'plan' ? ui.day : ''), productId: el.dataset.id || (route().r === 'plan' && ui.planP !== 'free' ? ui.planP : '') }),
+  'new-content': el => entryForm(null, { date: el.dataset.v || (route().r === 'plan' ? ui.day : ''), channel: el.dataset.ch, productId: el.dataset.id || (route().r === 'plan' && ui.planP !== 'free' ? ui.planP : '') }),
   day: el => { ui.day = el.dataset.v; renderKeepFocus(`.dnum[data-v="${ui.day}"]`); },
   month: el => {
     const n = +el.dataset.v, d = parseDay(ui.month + '-01');
     if (n) { d.setMonth(d.getMonth() + n); ui.month = iso(d).slice(0, 7); ui.day = today().startsWith(ui.month) ? today() : iso(d); } else { ui.day = today(); ui.month = ui.day.slice(0, 7); }
     renderKeepFocus(`[data-act=month][data-v="${n}"]`);
   },
+  'ig-mode': el => { ui.igDone = !!el.dataset.v; renderKeepFocus(`[data-act=ig-mode][data-v="${el.dataset.v}"]`); },
   'plan-view': el => { ui.planV = el.dataset.v; renderKeepFocus(`[data-act=plan-view][data-v=${ui.planV}]`); },
   'plan-of': el => { ui.planP = el.dataset.id; go('#/plan'); },
   put: el => moveTo(el.dataset.key, ui.day),
@@ -1384,7 +1510,7 @@ document.addEventListener('change', e => {
       if (it.done) setTimeout(() => { if (it.done && row.isConnected) { row.classList.add('settled'); syncClear(p, k); } }, 750);
       else row.classList.remove('settled');
       syncClear(p, k);
-    } else if (route().r === 'plan') setTimeout(() => { if (row.isConnected) renderKeepFocus(`[data-check="${d.check}"]`); }, 420);
+    } else if (['plan', 'preview'].includes(route().r)) setTimeout(() => { if (row.isConnected) renderKeepFocus(`[data-check="${d.check}"]`); }, 420);
     else {
       const w = $('.when', row);
       w.textContent = it.date ? fmtDay(it.date) : t('c_' + chan(x));
@@ -1429,11 +1555,11 @@ document.addEventListener('input', e => {
 });
 /* Drag an entry to another day, or back to the unscheduled list. */
 let dragKey = '';
-const dropZone = e => dragKey && e.target.closest?.('[data-day]');
+const dropZone = e => dragKey && e.target.closest?.('[data-day],[data-swap]');
 const clearDrop = () => $$('.drop').forEach(z => z.classList.remove('drop'));
 document.addEventListener('dragstart', e => { const el = e.target.closest?.('[draggable][data-key]'); if (el) { dragKey = el.dataset.key; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', label(find(dragKey))); } });
 document.addEventListener('dragover', e => { const z = dropZone(e); clearDrop(); if (z) { e.preventDefault(); z.classList.add('drop'); } });
-document.addEventListener('drop', e => { const z = dropZone(e); if (z) { e.preventDefault(); const k = dragKey; dragKey = ''; moveTo(k, z.dataset.day); } });
+document.addEventListener('drop', e => { const z = dropZone(e); if (z) { e.preventDefault(); const k = dragKey; dragKey = ''; clearDrop(); if (z.dataset.swap) swapDates(k, z.dataset.swap); else moveTo(k, z.dataset.day); } });
 document.addEventListener('dragend', () => { dragKey = ''; clearDrop(); });
 /* Keep the flying button out of the way of the on-screen keyboard. */
 const isText = el => el.matches?.('input:not([type=checkbox]):not([type=file]),textarea');
