@@ -125,6 +125,14 @@ Semua produk tampil dalam kartu yang seragam: foto, deskripsi singkat, format ya
 
 Semua link dan tanggal dari checklist dan Content Plan terkumpul di sini. Saring menurut format atau channel, lalu salin link dengan sekali tekan.
 
+### Isi otomatis
+
+- **Data asli by.sunny.** Tekan **Isi data asliku** di halaman Produk untuk memasukkan produk yang sudah terbit beserta link-nya. Isian yang kamu ketik sendiri tidak ditimpa.
+- **YouTube.** GitHub Actions mengecek channel tiap jam dan menyimpan daftar videonya di `data/uploads.json`. Saat tracker dibuka, video baru mengisi langkah **Post Demo YouTube** di produk yang cocok, paling sering sekali per jam. Tulis nama produk yang sama persis di judul atau deskripsi video supaya cocok.
+- **Instagram, Threads, LinkedIn, dan Lynk.id** masih diisi manual.
+
+GitHub mematikan jadwal otomatis kalau repo tidak ada aktivitas selama 60 hari. Nyalakan lagi dari tab **Actions → Sync YouTube**.
+
 ### Pengaturan
 
 ![Pengaturan profil, karakter, bahasa, dan tema](docs/screenshots/pengaturan.webp)
@@ -173,7 +181,7 @@ Salah hapus atau salah pindah? Tekan **Urungkan** di pemberitahuan yang muncul.
 
 ## Data dan cadangan
 
-- Semua data tersimpan di browser yang kamu pakai (`localStorage`, key `sunny_tracker_v1`). Aplikasi ini tidak mengirim datamu ke server mana pun.
+- Semua data tersimpan di browser yang kamu pakai (`localStorage`, key `sunny_tracker_v1`). Aplikasi ini tidak mengirim datamu ke server mana pun; fitur isi otomatis hanya mengunduh daftar video publik dari GitHub.
 - Gambar yang kamu pilih diperkecil dan disimpan di browser juga. Ruangnya terbatas (biasanya sekitar 5 MB), dan aplikasi akan memberi tahu kalau sudah penuh.
 - Data **tidak tersinkron** antara HP dan laptop.
 - Membersihkan data browser akan menghapus isi aplikasi. Ekspor cadangan secara berkala lewat **Pengaturan → Ekspor JSON**.
@@ -195,6 +203,9 @@ Aplikasi dibuat dengan HTML, CSS, dan JavaScript biasa, tanpa framework dan tanp
 sunny-tracker/
 ├── index.html          # seluruh aplikasi
 ├── README.md
+├── data/uploads.json   # daftar video YouTube, diperbarui otomatis
+├── scripts/            # pembaca feed YouTube
+├── .github/workflows/  # jadwal pengecekan tiap jam
 └── docs/screenshots/   # gambar untuk README
 ```
 
@@ -206,6 +217,7 @@ Bagian yang paling sering perlu diubah di `index.html`:
 | Teks Indonesia dan Inggris | `const DICT` |
 | Link sosial bawaan | `const DEFAULT_LINKS` |
 | Produk dan konten contoh | `demoProducts` dan `demoContents` |
+| Data asli by.sunny | `const MINE` |
 | Gambar karakter | `function girl` |
 | Daftar status | `const STAGES` dan teks `st_…` di `DICT` |
 | Misi harian dan bahan inspirasi | `missions`, `spA`, `spB`, dan `spC` di `DICT` |
