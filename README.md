@@ -127,7 +127,7 @@ Semua link dan tanggal dari checklist dan Content Plan terkumpul di sini. Saring
 
 ### Isi otomatis
 
-- **Data asli by.sunny.** Tekan **Isi data asliku** di halaman Produk untuk memasukkan produk yang sudah terbit beserta link-nya. Isian yang kamu ketik sendiri tidak ditimpa.
+- **Data asli by.sunny.** Saat pertama dibuka, langkah yang sudah terbit langsung dicentang dan link-nya terisi. Isian yang kamu ketik sendiri tidak ditimpa. Kalau ada yang belum lengkap, tekan **Isi data asliku** di halaman Produk.
 - **YouTube.** GitHub Actions mengecek channel tiap jam dan menyimpan daftar videonya di `data/uploads.json`. Saat tracker dibuka, video baru mengisi langkah **Post Demo YouTube** di produk yang cocok, paling sering sekali per jam. Tulis nama produk yang sama persis di judul atau deskripsi video supaya cocok.
 - **Instagram, Threads, LinkedIn, dan Lynk.id** masih diisi manual.
 
@@ -217,7 +217,7 @@ Bagian yang paling sering perlu diubah di `index.html`:
 | Teks Indonesia dan Inggris | `const DICT` |
 | Link sosial bawaan | `const DEFAULT_LINKS` |
 | Produk dan konten contoh | `demoProducts` dan `demoContents` |
-| Data asli by.sunny | `const MINE` |
+| Data asli by.sunny | `const MINE`, lalu naikkan `MINE_V` |
 | Gambar karakter | `function girl` |
 | Daftar status | `const STAGES` dan teks `st_…` di `DICT` |
 | Misi harian dan bahan inspirasi | `missions`, `spA`, `spB`, dan `spC` di `DICT` |
