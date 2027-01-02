@@ -360,6 +360,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:34px;text-overf
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px} .board button{display:grid;justify-items:center;gap:2px;padding:11px 3px;border-radius:18px;color:var(--ink);transition:background-color .2s} .board button:hover{background:var(--blush-soft)}
 .board span{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--c)} .board b{font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums} .board small{font-size:12.5px;font-weight:600} .board .zero b{color:var(--muted)} .board em{display:none;max-width:100%;font-style:normal;font-size:12.5px;color:var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stage-sel{position:relative;z-index:1;min-height:44px;max-width:158px;padding:0 30px 0 14px;border-radius:999px;border:1px solid var(--line-strong);background-color:var(--card);font-weight:700;font-size:13px;color:var(--ink);cursor:pointer} .stage-sel.ctl{width:auto;display:inline-block;background-position:right 17px center,right 11px center} .stage-sel.is-done{background-color:var(--blush)}
+.mine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 18px;margin-bottom:18px;background:var(--blush-soft);border-color:var(--blush)} .mine>div:first-child{flex:1 1 300px} .mine h2{font-size:16px;font-weight:800} .mine p{font-size:14px} .mine .btn-soft{background:var(--card)}
 .pcard h2+small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px} .pfoot .links{display:flex;margin-right:-6px} .pfoot .links a{margin:0;padding-inline:8px;min-width:44px;justify-content:center}
 #stageChips{margin-bottom:16px} #stageChips .chip b{font-variant-numeric:tabular-nums;margin-left:5px;opacity:.8}
 .garden{overflow:hidden} .garden .plot{display:block;width:100%;height:auto;background:var(--sky)} .garden .in{padding:13px 18px 16px} .garden .in>p b{color:var(--ink)} .garden .in>p{font-size:14px}
@@ -484,6 +485,22 @@ const STAGES = ['web', 'queue', 'notion', 'pdf', 'post', 'done']; // where a pro
 const STAGE_ICON = { web: 'web', queue: 'clock', notion: 'notion', pdf: 'pdf', post: 'send', done: 'check' };
 const TINT = { web: 'var(--peach)', notion: 'var(--mauve)', pdf: 'var(--blush)', sheet: 'color-mix(in srgb, var(--k-sheet) 26%, var(--card))', free: 'var(--butter)' };
 
+/* by.sunny's real launches, checked on 2 Jan 2027: [step, date, link] per format. Used by "Isi data asliku". */
+const YT = id => 'https://www.youtube.com/watch?v=' + id, TH = id => 'https://www.threads.com/@by.tsaniyah/post/' + id, LY = id => 'https://lynk.id/by.sunny/' + id;
+const MINE = [
+  { id: 'demo-dayshine', title: 'Day-Shine Planner', desc: 'Planner digital untuk rencana, habit, dan jurnal.', web: [[0, '', 'https://dayshine-planner.netlify.app/'], [2, '2026-12-28', YT('lNdAXdQcGcw')]] },
+  { id: 'my-noora', title: 'Noora Notes', desc: 'Jurnal, planner, dan pencatat ibadah Ramadhan.', web: [[0, '', 'https://noora-notes.netlify.app/'], [2, '2026-12-29', YT('zy_ezkWnvdU')]] },
+  { id: 'my-sunny-landscape', title: 'SUNNY Planner 2027 Landscape', desc: 'Planner PDF 2027 dengan tab yang bisa diklik.', price: 'Rp5.000', pdf: [[0, '', ''], [1, '', LY('54jzg5zyrdw3')], [2, '2026-12-30', YT('YhosdP_9UyA')], [3, '2026-12-30', TH('DhiuGODGFPN')]] },
+  { id: 'my-sunny-portrait', title: 'SUNNY Planner 2027 Portrait', desc: 'Planner PDF 32 halaman untuk setahun penuh.', price: 'Rp5.000', pdf: [[0, '', ''], [1, '', LY('n819zp2pkxjv')], [3, '2026-12-30', TH('DhiuMP0GB9Q')]] },
+  { id: 'demo-elora', title: 'Elora Journal Tracker', desc: 'Satu rak untuk film, buku, dan musik.', web: [[0, '', 'https://elora-journal-tracker.netlify.app/'], [1, '', LY('8kqyr7q4w79n')], [2, '2026-12-31', YT('FK7T7_v2GU8')], [3, '2026-12-31', TH('DhmS8oJFk3p')]] },
+  { id: 'demo-suncash', title: 'SunCash', desc: 'Catat pengeluaran, atur budget, dan menabung 12 minggu.', web: [[0, '2027-01-01', 'https://suncash-wbwh.netlify.app/'], [1, '', LY('8qpqmmplvvg1')], [2, '2027-01-01', YT('NBoLAeAWrsE')], [3, '2027-01-02', TH('DhqTkYNmG0S')]] },
+  { id: 'my-cartlock', title: 'CartLock', desc: 'Tantangan 5 hari menahan belanja impulsif.', github: 'https://github.com/rimatsaniyah/cartlock', web: [[0, '2027-01-01', 'https://cartlock.netlify.app/']] },
+  { id: 'my-mealbite', title: 'Meal Bite', desc: 'Rencana makan akhir bulan dari bahan yang tersisa.', web: [[0, '2027-01-01', 'https://meal-bite.netlify.app/']] },
+  { id: 'my-minigarden', title: 'Mini Garden Care', desc: 'Pengingat dan catatan merawat tanaman di rumah.', web: [[0, '2027-01-01', 'https://mini-garden-care.netlify.app/']] },
+  { id: 'my-tankfriend', title: 'Tank Friend', desc: 'Catatan perawatan akuarium, ikan, dan kura-kura.', web: [[0, '2027-01-01', 'https://tank-friend.netlify.app/']] }
+];
+const UPLOADS = 'https://raw.githubusercontent.com/rimatsaniyah/sunny-tracker/main/data/uploads.json'; // refreshed hourly by .github/workflows/sync-youtube.yml
+
 /* ═════════ 2. Translations ═════════ */
 const DICT = {
   id: {
@@ -548,6 +565,8 @@ const DICT = {
     mission: 'Misi kecil hari ini', mNext: 'Ganti misi', mDo: 'Selesai', mUndo: 'Batalkan', mYay: 'Misi selesai! Seekor kupu-kupu datang ke kebunmu.',
     missions: ['Foto meja kerjamu untuk Story.', 'Balas 3 komentar dengan hangat.', 'Tulis satu kalimat manfaat produkmu.', 'Rapikan satu folder desain.', 'Simpan 2 referensi Reels yang kamu suka.', 'Minta satu testimoni ke pembeli.', 'Tulis 3 ide hook untuk video.', 'Ganti satu gambar sampul di Preview.', 'Cek semua link di bio masih berfungsi.', 'Istirahat 10 menit tanpa HP.', 'Ceritakan di balik layar produkmu di Threads.', 'Catat satu ide produk baru.'],
     fGit: 'Link GitHub (opsional)', eGit: 'Link belum valid. Contoh: https://github.com/nama/repo',
+    mineT: 'Isi dengan produk aslimu', mineS: '{n} produk by.sunny belum ada di sini. Link YouTube, Threads, Lynk.id, dan Netlify yang sudah terbit ikut terisi.', mineGo: 'Isi data asliku', mineHide: 'Nanti saja', mineAsk: 'Produk by.sunny akan ditambahkan dan data contoh yang belum kamu ubah akan dihapus. Isian yang kamu ketik sendiri tetap aman.', mineOk: 'Produk aslimu sudah terisi',
+    syncT: 'Isi otomatis', syncS: 'Video YouTube baru mengisi langkah “Post Demo YouTube” di produk yang namanya ada di judul atau deskripsi video. Instagram, Threads, LinkedIn, dan Lynk.id masih diisi manual.', syncOn: 'Cek YouTube otomatis', syncNow: 'Cek sekarang', syncAt: 'Terakhir dicek {d}', syncNever: 'Belum pernah dicek', syncOk: 'Video YouTube terisi: {n}', syncNone: 'Belum ada video baru yang cocok.', syncFail: 'Daftar video belum bisa dibaca. Coba lagi nanti.',
     next: 'Lanjut', prev: 'Kembali', skip: 'Lewati', finish: 'Mulai!', step: 'Langkah {x} dari {y}'
   },
   en: {
@@ -612,6 +631,8 @@ const DICT = {
     mission: 'Today’s little mission', mNext: 'Swap mission', mDo: 'Done', mUndo: 'Undo', mYay: 'Mission complete! A butterfly moved into your garden.',
     missions: ['Take a photo of your desk for a Story.', 'Reply warmly to 3 comments.', 'Write one sentence on how your product helps.', 'Tidy one design folder.', 'Save 2 Reels you love as references.', 'Ask one customer for a review.', 'Write 3 video hook ideas.', 'Change one cover image in Preview.', 'Check that every link in your bio works.', 'Take a 10-minute break without your phone.', 'Share a behind-the-scenes story on Threads.', 'Note down one new product idea.'],
     fGit: 'GitHub link (optional)', eGit: 'This link isn’t valid. Example: https://github.com/name/repo',
+    mineT: 'Fill in your real products', mineS: '{n} by.sunny products aren’t here yet. Published YouTube, Threads, Lynk.id, and Netlify links are filled in too.', mineGo: 'Use my real data', mineHide: 'Not now', mineAsk: 'by.sunny products will be added, and sample data you haven’t changed will be removed. Anything you typed yourself stays.', mineOk: 'Your real products are in',
+    syncT: 'Auto-fill', syncS: 'New YouTube videos fill the “Post YouTube Demo” step of the product named in the video title or description. Instagram, Threads, LinkedIn, and Lynk.id are still filled in by hand.', syncOn: 'Check YouTube automatically', syncNow: 'Check now', syncAt: 'Last checked {d}', syncNever: 'Not checked yet', syncOk: 'YouTube video added: {n}', syncNone: 'No new matching videos yet.', syncFail: 'The video list can’t be read right now. Try again later.',
     next: 'Next', prev: 'Back', skip: 'Skip', finish: 'Let’s go!', step: 'Step {x} of {y}'
   }
 };
@@ -790,6 +811,7 @@ const demoIdeas = () => {
   list[0].pin = true;
   return list;
 };
+const freshSync = () => ({ at: 0, ids: [], hide: false });
 const freshFun = () => ({ date: '', m: 0, done: false, stars: 2 });
 const demoWord = (a, b) => S && S.settings.lang === 'en' ? b : a;
 const newContent = o => ({ id: 'c' + uid(), title: '', channel: 'feed', productId: '', done: false, url: '', date: '', note: '', doneOn: '', auto: false, img: '', ...o });
@@ -839,8 +861,8 @@ function demoProducts() {
 let S = null;
 const freshState = () => ({
   version: 1, hasSeenTour: false,
-  settings: { lang: 'id', theme: 'light', name: 'Sunny', bio: '', avatar: 'creator', photo: '', links: { ...DEFAULT_LINKS } },
-  products: demoProducts(), contents: demoContents(), ideas: demoIdeas(), fun: freshFun(), themes: {}
+  settings: { lang: 'id', theme: 'light', name: 'Sunny', bio: '', avatar: 'creator', photo: '', sync: true, links: { ...DEFAULT_LINKS } },
+  products: demoProducts(), contents: demoContents(), ideas: demoIdeas(), fun: freshFun(), synced: freshSync(), themes: {}
 });
 
 /* Rebuilds trusted state from any JSON. Throws when it is not a Sunny Tracker file. */
@@ -882,15 +904,17 @@ function normalize(raw) {
   });
   const f = obj(raw.fun) ? raw.fun : {}, whole = (v, max) => Number.isInteger(v) && v >= 0 && v <= max ? v : 0;
   const fun = { date: day(f.date), m: whole(f.m, DICT.id.missions.length - 1), done: f.done === true, stars: whole(f.stars, 1e6) };
+  const y = obj(raw.synced) ? raw.synced : {};
+  const synced = { at: Number.isFinite(y.at) ? Math.min(Math.max(y.at, 0), Date.now()) : 0, ids: (Array.isArray(y.ids) ? y.ids : []).filter(v => /^[\w-]{11}$/.test(v)).slice(-500), hide: y.hide === true };
   const themes = Object.fromEntries(Object.entries(obj(raw.themes) ? raw.themes : {}).filter(([k, v]) => /^\d{4}-\d{2}$/.test(k) && typeof v === 'string' && v).map(([k, v]) => [k, v.slice(0, 100)]));
   const s = obj(raw.settings) ? raw.settings : {}, l = obj(s.links) ? s.links : {};
   const link = k => typeof l[k] === 'string' ? safeUrl(l[k]) : DEFAULT_LINKS[k];
   return {
-    version: 1, hasSeenTour: raw.hasSeenTour === true, products, contents, ideas, fun, themes,
+    version: 1, hasSeenTour: raw.hasSeenTour === true, products, contents, ideas, fun, synced, themes,
     settings: {
       lang: s.lang === 'en' ? 'en' : 'id', theme: s.theme === 'dark' ? 'dark' : 'light',
       name: str(s.name, 40).trim() || 'Sunny', bio: str(s.bio, 160), avatar: AVATARS.includes(s.avatar) ? s.avatar : AVATARS[Math.max(0, OLD_AVATARS.indexOf(s.avatar))],
-      photo: pic(s.photo),
+      photo: pic(s.photo), sync: s.sync !== false,
       links: { lynk: link('lynk'), linkedin: link('linkedin'), instagram: link('instagram'), github: link('github') }
     }
   };
@@ -1015,7 +1039,7 @@ function productList() {
       <div class="pfoot">${stageSelect(p)}<span class="links">${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub: ${esc(p.title)}">${ico('github')}</a>` : ''}${lynk ? `<a href="${esc(lynk)}" target="_blank" rel="noopener noreferrer">${ico('lynk')}${t('openLynk')}</a>` : ''}</span></div></li>`;
   }).join('')}</ul>`;
 }
-const viewProducts = () => `<div class="page-head"><div><h1>${t('productsT')}</h1><p>${t('productsS')}</p></div>${addBtn()}</div>
+const viewProducts = () => `<div class="page-head"><div><h1>${t('productsT')}</h1><p>${t('productsS')}</p></div>${addBtn()}</div>${mineCard()}
   <div class="search" role="search">${ico('search')}<input type="search" id="q" value="${esc(ui.q)}" placeholder="${t('searchPh')}" aria-label="${t('search')}" autocomplete="off"></div>
   <div class="chips" id="stageChips" role="group" aria-label="${t('status')}">${stageChips()}</div>
   <div id="plist">${productList()}</div>`;
@@ -1258,6 +1282,7 @@ function viewSettings() {
     </div><div class="col">
     <section class="set card" id="setLook"><h2>${t('look')}</h2>${seg('lang', t('language'), [['id', 'ID'], ['en', 'EN']])}${seg('theme', t('theme'), [['light', t('light'), 'sun'], ['dark', t('dark'), 'moon']])}</section>
     <section class="set card"><h2>${t('socials')}</h2><p>${t('socialsS')}</p><div class="form">${url('lynk', 'Lynk.id')}${url('linkedin', 'LinkedIn')}${url('instagram', 'Instagram')}${url('github', 'GitHub')}</div></section>
+    <section class="set card"><h2>${t('syncT')}</h2><p>${t('syncS')}</p><label class="switch"><input type="checkbox" role="switch" id="syncOn" ${s.sync ? 'checked' : ''}>${t('syncOn')}</label><p class="hint0" style="margin:4px 0 12px">${S.synced.at ? t('syncAt', { d: fmt(new Date(S.synced.at), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }) : t('syncNever')}</p><div class="stack"><button class="btn btn-soft" type="button" data-act="sync">${ico('reset')}${t('syncNow')}</button>${mineMissing() ? `<button class="btn btn-line" type="button" data-act="mine">${t('mineGo')}</button>` : ''}</div></section>
     <section class="set card"><h2>${t('data')}</h2><p>${t('dataS')}</p><div class="stack"><button class="btn btn-main" type="button" data-act="export">${ico('down')}${t('exp')}</button><button class="btn btn-soft" type="button" data-act="import">${ico('up')}${t('imp')}</button><button class="btn btn-line btn-warn" type="button" data-act="reset">${ico('reset')}${t('reset')}</button></div></section>
     <section class="set card"><h2>${t('help')}</h2><p>${t('helpS')}</p><button class="btn btn-soft" type="button" data-act="tour">${ico('help')}${t('replay')}</button></section>
   </div></div>`;
@@ -1583,6 +1608,83 @@ async function copy(u) {
   ta.remove(); toast(t(ok ? 'copied' : 'copyFail'));
 }
 
+/* ═════════ 11b. Real data and YouTube sync ═════════ */
+const plain = s => ' ' + s.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' ';
+const mineOf = m => S.products.find(p => plain(p.title) === plain(m.title));
+const mineMissing = () => MINE.filter(m => !mineOf(m)).length;
+/* Fills in what is known to be online. Anything typed by hand stays; only untouched sample entries are cleared. */
+function fillMine() {
+  const samples = demoProducts(), ideas = new Set(demoContents().map(c => c.title));
+  S.contents = S.contents.filter(c => !(ideas.has(c.title) && !c.url && !c.note && !c.img));
+  MINE.forEach(m => {
+    let p = mineOf(m);
+    const tracks = TRACKS.filter(k => m[k]), sample = p && samples.find(d => d.id === p.id);
+    if (sample) {
+      TRACKS.forEach(k => p.tracks[k].items.forEach((it, i) => { const d = sample.tracks[k].items[i]; if ((d.done || d.date || d.note || d.url) && it.done === d.done && it.url === d.url && it.note === d.note && !it.img) Object.assign(it, blankItem()); }));
+      if (p.stage === sample.stage) p.stage = '';
+      if (p.desc === sample.desc) p.desc = '';
+      if (p.lynk === sample.lynk) p.lynk = '';
+    }
+    if (!p) { p = newProduct(m.title, '', tracks); p.id = product(m.id) ? uid() : m.id; p.stage = ''; S.products.push(p); }
+    ['desc', 'price', 'github'].forEach(f => { if (!p[f] && m[f]) p[f] = m[f]; });
+    tracks.forEach(k => {
+      p.tracks[k].active = true;
+      m[k].forEach(([i, date, url]) => {
+        const it = p.tracks[k].items[i];
+        if (it.url) return;
+        if (!it.done) { it.done = true; it.doneOn = date; it.date = date || it.date; it.auto = false; }
+        it.url = url;
+        if (i === 1 && !p.lynk) p.lynk = url;
+      });
+    });
+  });
+}
+const videoProduct = v => {
+  const hit = s => S.products.filter(p => plain(s).includes(plain(p.title))).sort((a, b) => b.title.length - a.title.length);
+  const named = hit(v.title), about = hit(v.about);
+  return named[0] || (about.length === 1 ? about[0] : null); // a description that names several products proves nothing
+};
+function videoTrack(p, v) {
+  const s = plain(v.title + ' ' + v.about), says = { notion: /notion/, pdf: /pdf|printable/, sheet: /spreadsheet|google sheets|excel/ };
+  const on = TRACKS.filter(k => p.tracks[k].active);
+  return on.find(k => says[k]?.test(s)) || on[0];
+}
+let syncing = false;
+async function syncYouTube(manual) {
+  if (syncing || (!manual && (!S.settings.sync || !S.hasSeenTour || Date.now() - S.synced.at < 36e5))) return;
+  syncing = true;
+  let videos;
+  try {
+    const res = await fetch(UPLOADS, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error(res.status);
+    videos = (await res.json()).videos.filter(v => v && /^[\w-]{11}$/.test(v.id) && typeof v.title === 'string' && !Number.isNaN(Date.parse(v.published))).map(v => ({ ...v, about: typeof v.about === 'string' ? v.about : '' }));
+  } catch { syncing = false; if (manual) toast(t('syncFail')); return; }
+  syncing = false;
+  const undo = [], names = new Set();
+  // Full videos first: a Short is used only when the product has no longer demo.
+  [...videos].sort((a, b) => (a.short === true) - (b.short === true) || Date.parse(a.published) - Date.parse(b.published)).forEach(v => {
+    if (S.synced.ids.includes(v.id)) return;
+    const p = videoProduct(v), k = p && videoTrack(p, v);
+    if (!k) return;
+    S.synced.ids.push(v.id);
+    const it = p.tracks[k].items[CHANNELS.indexOf('youtube')];
+    if (it.url) return;
+    undo.push([p.id, k, { ...it }]); names.add(p.title);
+    const date = iso(new Date(v.published));
+    it.url = v.short === true ? 'https://www.youtube.com/shorts/' + v.id : YT(v.id);
+    if (!it.done) { it.done = true; it.date = it.doneOn = date; it.auto = false; }
+  });
+  S.synced.at = Date.now(); save();
+  const busy = modal.open || isText(document.activeElement) && document.activeElement.value; // never redraw over something being typed
+  if (!busy) render(true);
+  if (undo.length) toast(t('syncOk', { n: [...names].join(', ') }), () => {
+    undo.forEach(([id, k, it]) => { const p = product(id); if (p) p.tracks[k].items[CHANNELS.indexOf('youtube')] = it; });
+    save(); render(true);
+  });
+  else if (manual) toast(t('syncNone'));
+}
+const mineCard = () => mineMissing() && !S.synced.hide ? `<section class="mine card"><div><h2>${t('mineT')}</h2><p>${t('mineS', { n: mineMissing() })}</p></div><div class="stack"><button class="btn btn-main" type="button" data-act="mine">${t('mineGo')}</button><button class="btn btn-soft" type="button" data-act="mine-hide">${t('mineHide')}</button></div></section>` : '';
+
 /* ═════════ 12. Events ═════════ */
 const ACT = {
   skip: (el, e) => { e.preventDefault(); $('#main').focus(); },
@@ -1603,6 +1705,9 @@ const ACT = {
     $('#garden').innerHTML = gardenHTML(); $('[data-act=mission-done]').focus({ preventScroll: true });
     if (S.fun.done) { petals(); toast(t('mYay')); }
   },
+  sync: () => syncYouTube(true),
+  mine: () => confirmBox(t('mineT'), t('mineAsk'), t('mineGo'), () => { undoable(fillMine, t('mineOk')); syncYouTube(); }),
+  'mine-hide': () => { S.synced.hide = true; save(); render(true); },
   'idea-spark': () => { $('#i-title').value = spark(); $('#e-i-title').textContent = ''; },
   'idea-pin': el => { const i = idea(el.dataset.id); i.pin = !i.pin; save(); $('#ideaList').innerHTML = ideaList(); $(`[data-act=idea-pin][data-id="${i.id}"]`).focus({ preventScroll: true }); },
   'idea-edit': el => ideaForm(idea(el.dataset.id)),
@@ -1632,7 +1737,7 @@ const ACT = {
   'photo-remove': () => { S.settings.photo = ''; save(); renderIdentity(); renderKeepFocus('[data-act=photo]'); },
   export: exportJSON,
   import: () => $('#jsonFile').click(),
-  reset: () => confirmBox(t('resetT'), t('resetS'), t('resetGo'), () => undoable(() => { S.products = demoProducts(); S.contents = demoContents(); S.ideas = demoIdeas(); S.fun = freshFun(); S.themes = {}; }, t('resetOk'))),
+  reset: () => confirmBox(t('resetT'), t('resetS'), t('resetGo'), () => undoable(() => { S.products = demoProducts(); S.contents = demoContents(); S.ideas = demoIdeas(); S.fun = freshFun(); S.synced = freshSync(); S.themes = {}; }, t('resetOk'))),
   tour: startTour, 'tour-end': endTour,
   'tour-next': () => { if (step >= tourSteps().length - 1) endTour(); else { step++; showStep(); } },
   'tour-prev': () => { step--; showStep(); },
@@ -1685,6 +1790,7 @@ document.addEventListener('change', e => {
     if (it.done && !x.c && trackCount(p.tracks[k]) === N) { toast(t('trackDone', { n: t(k) })); petals(); }
   } else if (d.stage) { // the list keeps its order and filter while you work through it
     if (setStage(d.stage, el.value)) { el.classList.toggle('is-done', el.value === 'done'); $('#stageChips').innerHTML = stageChips(); } else el.value = product(d.stage).stage;
+  } else if (el.id === 'syncOn') { S.settings.sync = el.checked; save(); if (el.checked) syncYouTube();
   } else if (el.id === 'planP') { ui.planP = el.value; renderKeepFocus('#planP');
   } else if (d.active) {
     const [id, k] = d.active.split('|'), p = product(id);
@@ -1736,7 +1842,7 @@ document.addEventListener('focusout', () => document.body.classList.remove('typi
 addEventListener('hashchange', () => { closeFab(); render(); });
 addEventListener('popstate', () => { closeFab(); if (modal.open) modal.close(); render(); });
 addEventListener('pagehide', flush);
-document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else syncYouTube(); });
 /* Another tab saved newer data: pick it up instead of overwriting it later. */
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { S = normalize(JSON.parse(e.newValue)); clearTimeout(saveTimer); saveTimer = 0; renderShell(); render(true); } catch { /* ignore unreadable data */ } } });
 
@@ -1745,7 +1851,7 @@ S = load();
 renderShell();
 render();
 save();
-if (!S.hasSeenTour) setTimeout(startTour, 500);
+if (!S.hasSeenTour) setTimeout(startTour, 500); else syncYouTube();
 })();
 </script>
 </body>
